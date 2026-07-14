@@ -1,10 +1,13 @@
 @media (min-width: 1101px) {
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .productArt.romper {
   background: #050505;
 }
+
+.productArt.royal { background: #f5f5f3; }
+.productArt.camoProduct { background: #121212; }
 
 .productPhoto {
   width: 100%;
@@ -16,7 +19,7 @@
 
 .product:hover .productPhoto { transform: scale(1.025); }
 
-.romper .num {
+.romper .num, .camoProduct .num {
   color: white;
   z-index: 2;
 }

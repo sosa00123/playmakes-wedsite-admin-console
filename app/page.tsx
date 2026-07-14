@@ -7,6 +7,8 @@ const products = [
   { name: "Starting Five Tee", type: "320gsm cotton", price: "$62", color: "Chalk", cls: "tee" },
   { name: "Away Game Pant", type: "Technical nylon", price: "$118", color: "Cobalt", cls: "pants" },
   { name: "Aqua Zip Romper", type: "Ribbed stretch knit", price: "$88", color: "Playmaker Aqua", cls: "romper", img: "/aqua-zip-romper.png" },
+  { name: "Royal Flare Set", type: "Sculpted stretch jersey", price: "$118", color: "Royal Blue", cls: "royal", img: "/royal-flare-set.png" },
+  { name: "Play Count Camo Hoodie", type: "Heavyweight brushed fleece", price: "$108", color: "Field Camo", cls: "camoProduct", img: "/camo-play-count-hoodie.png" },
 ];
 
 export default function Home() {
