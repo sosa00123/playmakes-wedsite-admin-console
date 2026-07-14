@@ -3,6 +3,7 @@ import "./globals.css";
 import "./logo.css";
 import "./tryon.css";
 import "./slogan.css";
+import "./product-image.css";
 
 export const metadata: Metadata = {
   title: "Playmakers — Make Every Play Count",

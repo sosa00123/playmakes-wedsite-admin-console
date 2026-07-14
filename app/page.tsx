@@ -6,6 +6,7 @@ const products = [
   { name: "Fourth Quarter Hoodie", type: "Heavyweight fleece", price: "$128", color: "Midnight", cls: "hoodie" },
   { name: "Starting Five Tee", type: "320gsm cotton", price: "$62", color: "Chalk", cls: "tee" },
   { name: "Away Game Pant", type: "Technical nylon", price: "$118", color: "Cobalt", cls: "pants" },
+  { name: "Aqua Zip Romper", type: "Ribbed stretch knit", price: "$88", color: "Playmaker Aqua", cls: "romper", img: "/aqua-zip-romper.png" },
 ];
 
 export default function Home() {
@@ -56,7 +57,7 @@ export default function Home() {
         <div className="sectionHead"><div><p>THE STARTING LINEUP</p><h2>New arrivals</h2></div><a href="#shop">View all 12 pieces →</a></div>
         <div className="grid">
           {products.map((p, i) => <article className="product" key={p.name}>
-            <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span><div className="garment"><small>PM</small></div><button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
+            <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
             <div className="productInfo"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><strong>{p.price}</strong></div>
           </article>)}
         </div>
