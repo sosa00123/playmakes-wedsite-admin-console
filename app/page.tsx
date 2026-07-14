@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <main>
-      <div className="ticker"><span>Free shipping over $150</span><span>Season 01 — Built for the ones who show up</span><span>Easy returns in 30 days</span></div>
+      <div className="ticker"><span>Free shipping over $150</span><span>Make Every Play Count</span><span>Easy returns in 30 days</span></div>
       <header>
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
@@ -38,6 +38,7 @@ export default function Home() {
         <div className="heroCopy">
           <p className="eyebrow">PLAYMAKERS / SEASON 01</p>
           <h1>MAKE<br/>THE<br/><i>PLAY.</i></h1>
+          <p className="brandSlogan">MAKE EVERY PLAY COUNT.</p>
           <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
           <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
         </div>
@@ -89,7 +90,7 @@ export default function Home() {
 
       <section className="story" id="story">
         <div className="storyMark"><img src="/playmakers-logo.png" alt="" /></div>
-        <div><p className="eyebrow">OUR STANDARD</p><h2>Good players react.<br/><em>Playmakers decide.</em></h2><p>Every Playmakers piece is built around a simple idea: what you wear should keep up with where you're going. We obsess over weight, drape, and durability so you can focus on the next move.</p><a className="cta dark" href="#shop">Read our story <span>↗</span></a></div>
+        <div><p className="eyebrow">MAKE EVERY PLAY COUNT</p><h2>Good players react.<br/><em>Playmakers decide.</em></h2><p>Every Playmakers piece is built around a simple idea: what you wear should keep up with where you're going. We obsess over weight, drape, and durability so you can focus on the next move.</p><a className="cta dark" href="#shop">Read our story <span>↗</span></a></div>
       </section>
 
       <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={(e) => e.preventDefault()}><label className="srOnly" htmlFor="email">Email address</label><input id="email" type="email" placeholder="EMAIL ADDRESS" required/><button>Join the team →</button></form></section>
