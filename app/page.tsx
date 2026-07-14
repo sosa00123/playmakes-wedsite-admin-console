@@ -44,9 +44,9 @@ export default function Home() {
           <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
         </div>
         <div className="heroCampaign" aria-label="PlayMakers campaign models">
-          <figure className="campaignMain"><img src="/campaign-camo.png" alt="Model wearing the PlayMakers camouflage hoodie and jogger set"/><figcaption>CAMO / FULL COURT SET</figcaption></figure>
-          <figure><img src="/campaign-pink.png" alt="Model showing front and back views of the pink PlayMakers cropped hoodie set"/><figcaption>PINK / CROPPED SET</figcaption></figure>
-          <figure><img src="/campaign-black-gold.png" alt="Model showing front and back views of the black and gold PlayMakers short set"/><figcaption>BLACK + GOLD / SHORT SET</figcaption></figure>
+          <figure className="campaignMain"><img src="/campaign-camo.png" alt="Two models wearing black and pink PlayMakers camouflage tracksuits"/><figcaption>NIGHT SHIFT / CAMO SETS</figcaption></figure>
+          <figure><img src="/campaign-pink.png" alt="Model wearing the navy and gold PlayMakers training set in a gym"/><figcaption>NAVY + GOLD / TRAINING SET</figcaption></figure>
+          <figure><img src="/campaign-black-gold.png" alt="Model wearing the mint PlayMakers cropped hoodie set on a field"/><figcaption>MINT / FIELD SET</figcaption></figure>
         </div>
         <div className="sideNote">DESIGNED TO MOVE / MADE TO LAST</div>
       </section>
