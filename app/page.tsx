@@ -11,6 +11,16 @@ const products = [
 export default function Home() {
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(0);
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [look, setLook] = useState("hoodie");
+  const [fit, setFit] = useState(100);
+
+  function loadPhoto(file?: File) {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => setPhoto(String(reader.result));
+    reader.readAsDataURL(file);
+  }
 
   return (
     <main>
@@ -19,7 +29,7 @@ export default function Home() {
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
         <nav className={menu ? "open" : ""}>
-          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="#shop" onClick={() => setMenu(false)}>Shop</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
+          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="#shop" onClick={() => setMenu(false)}>Shop</a><a href="#try-on" onClick={() => setMenu(false)}>Try it on</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
         </nav>
         <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>
       </header>
@@ -48,6 +58,32 @@ export default function Home() {
             <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span><div className="garment"><small>PM</small></div><button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
             <div className="productInfo"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><strong>{p.price}</strong></div>
           </article>)}
+        </div>
+      </section>
+
+      <section className="tryOn" id="try-on">
+        <div className="tryIntro">
+          <p className="eyebrow">VIRTUAL FITTING ROOM / BETA</p>
+          <h2>See yourself<br/><em>in PlayMakers.</em></h2>
+          <p>Upload a clear, front-facing photo and try on the starting lineup. Adjust the fit until the piece sits just right.</p>
+          <div className="privacy"><span>◉</span><div><strong>Your photo stays yours.</strong><small>Everything happens in your browser. Nothing is uploaded or saved.</small></div></div>
+        </div>
+        <div className="fittingRoom">
+          <div className={`photoStage ${photo ? "hasPhoto" : ""}`}>
+            {photo ? <><img src={photo} alt="Your uploaded fitting-room preview"/><div className={`wearable wearable-${look}`} style={{"--fit": fit / 100} as React.CSSProperties}><span>PM</span></div></> : <label className="uploadPrompt">
+              <span className="uploadIcon">＋</span><strong>ADD YOUR PHOTO</strong><small>Best with a full-body, front-facing photo</small><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => loadPhoto(e.target.files?.[0])}/>
+            </label>}
+            {photo && <button className="changePhoto" onClick={() => setPhoto(null)}>Change photo</button>}
+          </div>
+          <div className="fitControls">
+            <fieldset><legend>Choose your look</legend><div className="lookOptions">
+              <button className={look === "hoodie" ? "active" : ""} onClick={() => setLook("hoodie")}><i className="swatch midnight"/>Fourth Quarter<br/><small>Midnight hoodie</small></button>
+              <button className={look === "tee" ? "active" : ""} onClick={() => setLook("tee")}><i className="swatch chalk"/>Starting Five<br/><small>Chalk tee</small></button>
+              <button className={look === "cobalt" ? "active" : ""} onClick={() => setLook("cobalt")}><i className="swatch cobalt"/>Game Day<br/><small>Cobalt layer</small></button>
+            </div></fieldset>
+            <label className="fitSlider">Adjust garment size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
+            <p className="previewNote">Style preview only. Color and placement may vary from the final fit.</p>
+          </div>
         </div>
       </section>
 

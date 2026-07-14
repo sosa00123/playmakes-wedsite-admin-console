@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./logo.css";
+import "./tryon.css";
 
 export const metadata: Metadata = {
   title: "Playmakers — Make the Play",
