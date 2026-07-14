@@ -43,6 +43,11 @@ export default function Home() {
           <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
           <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
         </div>
+        <div className="heroCampaign" aria-label="PlayMakers campaign models">
+          <figure className="campaignMain"><img src="/campaign-camo.png" alt="Model wearing the PlayMakers camouflage hoodie and jogger set"/><figcaption>CAMO / FULL COURT SET</figcaption></figure>
+          <figure><img src="/campaign-pink.png" alt="Model showing front and back views of the pink PlayMakers cropped hoodie set"/><figcaption>PINK / CROPPED SET</figcaption></figure>
+          <figure><img src="/campaign-black-gold.png" alt="Model showing front and back views of the black and gold PlayMakers short set"/><figcaption>BLACK + GOLD / SHORT SET</figcaption></figure>
+        </div>
         <div className="sideNote">DESIGNED TO MOVE / MADE TO LAST</div>
       </section>
 
