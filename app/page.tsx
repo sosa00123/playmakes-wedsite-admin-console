@@ -17,7 +17,7 @@ export default function Home() {
       <div className="ticker"><span>Free shipping over $150</span><span>Season 01 — Built for the ones who show up</span><span>Easy returns in 30 days</span></div>
       <header>
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? "Close" : "Menu"}</button>
-        <a className="logo" href="#top" aria-label="Playmakers home">PLAY<span>—</span>MAKERS</a>
+        <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
         <nav className={menu ? "open" : ""}>
           <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="#shop" onClick={() => setMenu(false)}>Shop</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
         </nav>
@@ -52,12 +52,12 @@ export default function Home() {
       </section>
 
       <section className="story" id="story">
-        <div className="storyMark">P<span>M</span></div>
+        <div className="storyMark"><img src="/playmakers-logo.png" alt="" /></div>
         <div><p className="eyebrow">OUR STANDARD</p><h2>Good players react.<br/><em>Playmakers decide.</em></h2><p>Every Playmakers piece is built around a simple idea: what you wear should keep up with where you're going. We obsess over weight, drape, and durability so you can focus on the next move.</p><a className="cta dark" href="#shop">Read our story <span>↗</span></a></div>
       </section>
 
       <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={(e) => e.preventDefault()}><label className="srOnly" htmlFor="email">Email address</label><input id="email" type="email" placeholder="EMAIL ADDRESS" required/><button>Join the team →</button></form></section>
-      <footer><a className="logo" href="#top">PLAY<span>—</span>MAKERS</a><div><a href="#shop">Instagram</a><a href="#shop">TikTok</a><a href="#shop">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
+      <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="#shop">Instagram</a><a href="#shop">TikTok</a><a href="#shop">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
     </main>
   );
 }
