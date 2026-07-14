@@ -41,6 +41,10 @@ export default function Home() {
           <p className="brandSlogan">MAKE EVERY PLAY COUNT.</p>
           <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
           <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
+          <div className="soundtrack">
+            <div><span className="soundPulse" aria-hidden="true">♪</span><p><strong>PLAYMAKERS SOUNDTRACK</strong><small>Press play to set the tone</small></p></div>
+            <audio controls preload="metadata" src="/playmakers-theme.mp3">Your browser does not support audio playback.</audio>
+          </div>
         </div>
         <div className="heroCampaign" aria-label="PlayMakers campaign models">
           <figure className="campaignMain"><img src="/campaign-camo.png" alt="Two models wearing black and pink PlayMakers camouflage tracksuits"/><figcaption>NIGHT SHIFT / CAMO SETS</figcaption></figure>

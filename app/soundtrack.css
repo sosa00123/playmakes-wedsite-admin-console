@@ -1,0 +1,26 @@
+.soundtrack {
+  width: min(100%, 410px);
+  margin-top: 28px;
+  padding: 12px 14px 10px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(0,0,0,.32);
+  backdrop-filter: blur(10px);
+}
+
+.soundtrack > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.soundtrack p { margin: 0; }
+.soundtrack strong,.soundtrack small { display: block; }
+.soundtrack strong { font-size: 9px; letter-spacing: 1.7px; }
+.soundtrack small { margin-top: 3px; color: #aaa; font-size: 9px; }
+.soundPulse { color: var(--lime); font-size: 18px; }
+.soundtrack audio { display: block; width: 100%; height: 32px; }
+
+@media (max-width: 600px) {
+  .soundtrack { margin-top: 22px; }
+}
