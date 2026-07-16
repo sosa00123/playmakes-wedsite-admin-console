@@ -55,14 +55,12 @@ export default function Home() {
       </section>
 
       <section className="manifesto" id="new">
-        <p>THIS ISN’T MERCH.</p>
-        <h2>Uniforms for the<br/><em>everyday arena.</em></h2>
-        <div className="rule" />
-        <p className="body">We make considered clothes for people who create momentum. Premium weight. Intentional shape. Zero sidelines.</p>
+        <div className="manifestoLabel"><span>01</span><p>WELCOME TO PLAYMAKERS</p></div>
+        <div className="manifestoCopy"><h2>Uniforms for the<br/><em>everyday arena.</em></h2><p className="body">PlayMakers is a movement built for the people who create momentum. We make bold, considered clothes with premium weight, intentional shape, and zero sidelines.</p><a href="#story">Learn more →</a></div>
       </section>
 
       <section className="shop" id="shop">
-        <div className="sectionHead"><div><p>THE STARTING LINEUP</p><h2>New arrivals</h2></div><a href="#shop">View all 12 pieces →</a></div>
+        <div className="sectionHead"><div><p>02 / THE STARTING LINEUP</p><h2>Latest drop</h2></div><a href="#shop">Shop all →</a></div>
         <div className="grid">
           {products.map((p, i) => <article className="product" key={p.name}>
             <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>

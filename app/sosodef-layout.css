@@ -1,0 +1,28 @@
+/* Editorial structure inspired by classic culture-label sites, expressed in PlayMakers' own system. */
+body { background:#0c0c0c; }
+header { background:#0c0c0c; color:white; border-color:#303030; height:92px; }
+header .logo { width:190px; height:84px; }
+header nav { left:3vw; }
+header .bag b { color:#111; }
+.hero { grid-template-columns:minmax(390px,.72fr) 1.28fr; min-height:calc(100vh - 122px); }
+.heroCampaign { min-height:calc(100vh - 122px); }
+.heroCopy { padding:clamp(46px,5.5vw,90px); }
+.hero h1 { font-size:clamp(72px,8vw,125px); }
+.manifesto { background:#f1eee5; padding:130px 6vw; text-align:left; display:grid; grid-template-columns:.55fr 1.45fr; gap:8vw; align-items:start; }
+.manifestoLabel { display:flex; gap:24px; align-items:baseline; padding-top:12px; border-top:1px solid #171717; }
+.manifestoLabel span { color:#777; font-size:10px; }
+.manifestoLabel p { font-size:10px; letter-spacing:1.8px; font-weight:800; }
+.manifestoCopy h2 { margin:0 0 38px; font-size:clamp(55px,7vw,108px); }
+.manifestoCopy .body { margin:0; max-width:650px; font-size:18px; }
+.manifestoCopy a { display:inline-block; margin-top:28px; padding-bottom:5px; border-bottom:1px solid; text-transform:uppercase; font-size:10px; font-weight:800; letter-spacing:1.5px; }
+.shop { background:#0c0c0c; color:white; padding:110px 3vw 130px; }
+.sectionHead { border-top:1px solid #424242; padding-top:24px; }
+.sectionHead h2 { font-size:clamp(58px,7vw,100px); letter-spacing:-.06em; margin-top:12px; }
+.sectionHead a { color:#ddd; }
+.productInfo p { color:#888; }
+.productArt { border:1px solid #272727; }
+.story { background:#131313; border-top:1px solid #333; border-bottom:1px solid #333; }
+.newsletter { background:#f1eee5; }
+footer { padding:75px 5vw; border-top:1px solid #333; }
+@media(max-width:900px){.manifesto{grid-template-columns:1fr;gap:55px}.hero{grid-template-columns:1fr}.heroCampaign{min-height:720px}}
+@media(max-width:750px){header{height:72px}header .logo{width:120px;height:66px}.manifesto{padding:85px 24px}.shop{padding-top:80px}.sectionHead h2{font-size:58px}}
