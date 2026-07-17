@@ -1,0 +1,36 @@
+/* Precision-led editorial layout adapted into the PlayMakers brand language. */
+:root { --paper:#eeeade; --electric:#194cff; }
+body { background:var(--paper); }
+.ticker { background:#111; }
+header { height:82px; background:var(--paper); color:#111; border-color:#bdb9ae; }
+header .footerLogo { filter:none; }
+.hero { min-height:calc(100vh - 112px); grid-template-columns:1fr 1fr; background:var(--paper); color:#111; }
+.heroCopy { padding:clamp(48px,6.5vw,105px); }
+.hero h1 { margin:34px 0 24px; font-size:clamp(88px,11vw,178px); line-height:.72; letter-spacing:-.095em; }
+.hero h1 i { color:var(--electric); }
+.hero .brandSlogan { color:#111; border-color:#111; }
+.hero .lede { color:#383838; }
+.hero .cta.light { background:#111; color:white; }
+.heroCampaign { min-height:calc(100vh - 112px); }
+.soundtrack { background:#111; color:white; border-color:#111; }
+.manifesto { padding:150px 6vw; background:var(--electric); color:white; }
+.manifestoLabel { border-color:rgba(255,255,255,.55); }
+.manifestoLabel span { color:rgba(255,255,255,.65); }
+.manifestoCopy h2 em { color:#d9ff43; }
+.manifestoCopy a { color:white; }
+.playPrinciples { padding:130px 6vw 150px; background:var(--paper); color:#111; }
+.principlesIntro { display:grid; grid-template-columns:.55fr 1.45fr; gap:8vw; align-items:start; }
+.principlesIntro>p { margin:10px 0 0; padding-top:13px; border-top:1px solid; font-size:10px; font-weight:800; letter-spacing:1.8px; }
+.principlesIntro h2 { margin:0; font-size:clamp(62px,8vw,125px); line-height:.84; letter-spacing:-.075em; }
+.principleGrid { margin-top:95px; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid; border-bottom:1px solid; }
+.principleGrid article { min-height:330px; padding:27px 30px 38px; border-right:1px solid; display:flex; flex-direction:column; }
+.principleGrid article:last-child { border-right:0; }
+.principleGrid span { font-size:10px; color:#777; }
+.principleGrid h3 { margin:auto 0 18px; font-size:clamp(40px,4vw,64px); letter-spacing:-.05em; }
+.principleGrid p { margin:0; max-width:290px; font-size:13px; line-height:1.55; color:#555; }
+.shop { background:#111; }
+.sectionHead h2 { text-transform:uppercase; }
+.story { background:var(--electric); }
+.newsletter { background:var(--paper); }
+@media(max-width:980px){.hero{grid-template-columns:1fr}.heroCampaign{min-height:740px}.principlesIntro{grid-template-columns:1fr;gap:45px}.principleGrid{grid-template-columns:1fr}.principleGrid article{min-height:230px;border-right:0;border-bottom:1px solid}.principleGrid article:last-child{border-bottom:0}}
+@media(max-width:600px){header{height:70px}.hero h1{font-size:88px}.manifesto,.playPrinciples{padding:90px 24px}.principlesIntro h2{font-size:62px}.principleGrid{margin-top:60px}.heroCampaign{min-height:690px}}

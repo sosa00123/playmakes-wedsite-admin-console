@@ -36,8 +36,8 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="heroCopy">
-          <p className="eyebrow">PLAYMAKERS / SEASON 01</p>
-          <h1>MAKE<br/>THE<br/><i>PLAY.</i></h1>
+          <p className="eyebrow">GUIDING STYLE IN MOTION / SEASON 01</p>
+          <h1>PLAY<br/><i>MAKERS.</i></h1>
           <p className="brandSlogan">MAKE EVERY PLAY COUNT.</p>
           <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
           <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
@@ -57,6 +57,15 @@ export default function Home() {
       <section className="manifesto" id="new">
         <div className="manifestoLabel"><span>01</span><p>WELCOME TO PLAYMAKERS</p></div>
         <div className="manifestoCopy"><h2>Uniforms for the<br/><em>everyday arena.</em></h2><p className="body">PlayMakers is a movement built for the people who create momentum. We make bold, considered clothes with premium weight, intentional shape, and zero sidelines.</p><a href="#story">Learn more →</a></div>
+      </section>
+
+      <section className="playPrinciples" aria-labelledby="principles-title">
+        <div className="principlesIntro"><p>OUR DIRECTION</p><h2 id="principles-title">Built around<br/>the next move.</h2></div>
+        <div className="principleGrid">
+          <article><span>01</span><h3>CREATE</h3><p>Original design, confident lines, and pieces that make their own lane.</p></article>
+          <article><span>02</span><h3>MOVE</h3><p>Every silhouette is shaped for comfort, motion, and the everyday arena.</p></article>
+          <article><span>03</span><h3>LEAD</h3><p>Clothes for the people who set the pace instead of waiting for the play.</p></article>
+        </div>
       </section>
 
       <section className="shop" id="shop">

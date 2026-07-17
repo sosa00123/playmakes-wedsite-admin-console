@@ -7,6 +7,7 @@ import "./product-image.css";
 import "./campaign.css";
 import "./soundtrack.css";
 import "./sosodef-layout.css";
+import "./fortvega-layout.css";
 
 export const metadata: Metadata = {
   title: "Playmakers — Make Every Play Count",
