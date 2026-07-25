@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const products = [
   { name: "Aqua Zip Romper", type: "Ribbed stretch knit", price: "$88", color: "Playmaker Aqua", cls: "romper", img: "/aqua-zip-romper.png" },
@@ -14,6 +14,15 @@ export default function Home() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [look, setLook] = useState("hoodie");
   const [fit, setFit] = useState(100);
+  const [sizeChart, setSizeChart] = useState(false);
+
+  useEffect(() => {
+    if (!sizeChart) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSizeChart(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
+  }, [sizeChart]);
 
   function loadPhoto(file?: File) {
     if (!file || !file.type.startsWith("image/")) return;
@@ -93,12 +102,13 @@ export default function Home() {
             {photo && <button className="changePhoto" onClick={() => setPhoto(null)}>Change photo</button>}
           </div>
           <div className="fitControls">
+            <button className="sizeChartTrigger" type="button" onClick={() => setSizeChart(true)} aria-haspopup="dialog">US size chart <span>↗</span></button>
             <fieldset><legend>Choose your look</legend><div className="lookOptions">
               <button className={look === "hoodie" ? "active" : ""} onClick={() => setLook("hoodie")}><i className="swatch midnight"/>Fourth Quarter<br/><small>Midnight hoodie</small></button>
               <button className={look === "tee" ? "active" : ""} onClick={() => setLook("tee")}><i className="swatch chalk"/>Starting Five<br/><small>Chalk tee</small></button>
               <button className={look === "cobalt" ? "active" : ""} onClick={() => setLook("cobalt")}><i className="swatch cobalt"/>Game Day<br/><small>Cobalt layer</small></button>
             </div></fieldset>
-            <label className="fitSlider">Adjust garment size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
+            <label className="fitSlider">Adjust preview size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
             <p className="previewNote">Style preview only. Color and placement may vary from the final fit.</p>
           </div>
         </div>
@@ -111,6 +121,21 @@ export default function Home() {
 
       <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={(e) => e.preventDefault()}><label className="srOnly" htmlFor="email">Email address</label><input id="email" type="email" placeholder="EMAIL ADDRESS" required/><button>Join the team →</button></form></section>
       <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="#shop">Instagram</a><a href="#shop">TikTok</a><a href="#shop">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
+      {sizeChart && <div className="sizeChartBackdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setSizeChart(false); }}>
+        <section className="sizeChartDialog" role="dialog" aria-modal="true" aria-labelledby="size-chart-title">
+          <div className="sizeChartHeader"><div><p>PLAYMAKERS FIT GUIDE</p><h2 id="size-chart-title">US size chart</h2></div><button type="button" onClick={() => setSizeChart(false)} aria-label="Close size chart">Close ×</button></div>
+          <div className="sizeChartBody">
+            <article><h3>Women</h3><div className="tableScroll"><table><thead><tr><th>US</th><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead><tbody>
+              <tr><td>0–2</td><td>XS</td><td>31–33</td><td>24–26</td><td>34–36</td></tr><tr><td>4–6</td><td>S</td><td>33–35</td><td>26–28</td><td>36–38</td></tr><tr><td>8–10</td><td>M</td><td>35–37</td><td>28–30</td><td>38–40</td></tr><tr><td>12–14</td><td>L</td><td>37–40</td><td>30–33</td><td>40–43</td></tr><tr><td>16–18</td><td>XL</td><td>40–43</td><td>33–36</td><td>43–46</td></tr><tr><td>20–22</td><td>XXL</td><td>43–46</td><td>36–39</td><td>46–49</td></tr>
+            </tbody></table></div></article>
+            <article><h3>Men</h3><div className="tableScroll"><table><thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th></tr></thead><tbody>
+              <tr><td>XS</td><td>32–34</td><td>26–28</td><td>33–35</td></tr><tr><td>S</td><td>35–37</td><td>29–31</td><td>36–38</td></tr><tr><td>M</td><td>38–40</td><td>32–34</td><td>39–41</td></tr><tr><td>L</td><td>41–43</td><td>35–37</td><td>42–44</td></tr><tr><td>XL</td><td>44–46</td><td>38–40</td><td>45–47</td></tr><tr><td>XXL</td><td>47–49</td><td>41–43</td><td>48–50</td></tr>
+            </tbody></table></div></article>
+            <p className="sizeUnits">All body measurements are in inches.</p>
+            <p className="sizeNote">if you're between sizes, choose the larger size for a more relaxed fit.</p>
+          </div>
+        </section>
+      </div>}
     </main>
   );
 }
