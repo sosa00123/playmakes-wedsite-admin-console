@@ -1,16 +1,21 @@
 export const categories = [
   ["new", "New arrivals"], ["hoodies", "Hoodies"], ["tshirts", "T-shirts"],
   ["joggers", "Joggers"], ["shorts", "Shorts"], ["women", "Women's collection"],
-  ["accessories", "Accessories"],
+  ["tracksuits", "Men > Tracksuits"], ["accessories", "Accessories"],
 ] as const;
 
-export type Product = { slug:string; name:string; category:string; price:string; color:string; image?:string; art?:string; isNew?:boolean; description?:string };
+export type Product = { slug:string; name:string; category:string; price:string; color:string; image?:string; gallery?:string[]; art?:string; isNew?:boolean; description?:string };
 const hoodieDescription = "A bold PlayMakers camouflage hoodie and jogger look built for comfort, movement, and making every play count.";
 const womensSetDescription = "A premium PlayMakers cropped hoodie and elastic-waist jogger set with the signature all-over playbook pattern and Make Every Play Count details.";
+const tracksuitDescription = "A lightweight PlayMakers signature tracksuit with a full-zip hooded jacket, elastic cuffs, adjustable waist, zip pockets, and matching playbook-print joggers built for all-day movement.";
 
 export const catalog: Product[] = [
   { slug:"aqua-zip-romper", name:"Aqua Zip Romper", category:"women", price:"$88", color:"Playmaker Aqua", image:"/aqua-zip-romper.png", art:"aqua", isNew:true },
   { slug:"royal-flare-set", name:"Royal Flare Set", category:"women", price:"$118", color:"Royal Blue", image:"/royal-flare-set.png", art:"royal", isNew:true },
+  { slug:"signature-tracksuit-black", name:"PlayMakers Signature Tracksuit — Black", category:"tracksuits", price:"Price coming soon", color:"Black", image:"/tracksuit-black-model.webp", gallery:["/tracksuit-black-model.webp","/tracksuit-black-flat.webp"], description:tracksuitDescription, isNew:true },
+  { slug:"signature-tracksuit-royal-blue", name:"PlayMakers Signature Tracksuit — Royal Blue", category:"tracksuits", price:"Price coming soon", color:"Royal Blue", image:"/tracksuit-blue-model.webp", gallery:["/tracksuit-blue-model.webp","/tracksuit-blue-flat.webp"], description:tracksuitDescription, isNew:true },
+  { slug:"signature-tracksuit-red", name:"PlayMakers Signature Tracksuit — Red", category:"tracksuits", price:"Price coming soon", color:"Red", image:"/tracksuit-red-model.webp", gallery:["/tracksuit-red-model.webp","/tracksuit-red-flat.webp"], description:tracksuitDescription, isNew:true },
+  { slug:"signature-tracksuit-light-gray", name:"PlayMakers Signature Tracksuit — Light Gray", category:"tracksuits", price:"Price coming soon", color:"Light Gray", image:"/tracksuit-gray-model.webp", gallery:["/tracksuit-gray-model.webp","/tracksuit-gray-flat.webp"], description:tracksuitDescription, isNew:true },
   { slug:"womens-crop-set-black-pink-white", name:"PlayMakers Women's Crop Set — Black / Pink / White", category:"women", price:"Price coming soon", color:"Black / Pink / White", image:"/womens-black-pink-white.png", description:womensSetDescription },
   { slug:"womens-crop-set-black-red-white", name:"PlayMakers Women's Crop Set — Black / Red / White", category:"women", price:"Price coming soon", color:"Black / Red / White", image:"/womens-black-red-white.png", description:womensSetDescription },
   { slug:"womens-crop-set-black-gold-white", name:"PlayMakers Women's Crop Set — Black / Gold / White", category:"women", price:"Price coming soon", color:"Black / Gold / White", image:"/womens-black-gold-white.png", description:womensSetDescription },
