@@ -26,9 +26,9 @@ export default function Home() {
     <main>
       <div className="ticker"><span>Free shipping over $150</span><span>Make Every Play Count</span><span>Easy returns in 30 days</span></div>
       <header>
-        <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? "Close" : "Menu"}</button>
+        <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="mobile-navigation">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
-        <nav className={menu ? "open" : ""}>
+        <nav id="mobile-navigation" className={menu ? "open" : ""}>
           <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="#shop" onClick={() => setMenu(false)}>Shop</a><a href="#try-on" onClick={() => setMenu(false)}>Try it on</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
         </nav>
         <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>

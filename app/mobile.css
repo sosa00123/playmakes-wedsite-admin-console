@@ -1,0 +1,140 @@
+/* Mobile-first refinements loaded last so the campaign remains intact on desktop. */
+@media (max-width: 750px) {
+  html { scroll-padding-top: 72px; }
+  body { overflow-x: hidden; }
+  button, a, input, label { -webkit-tap-highlight-color: transparent; }
+
+  .ticker { height: 28px; padding: 0 16px; }
+  .ticker span:nth-child(2) { font-size: 9px; letter-spacing: 1.4px; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 64px;
+    padding: 0 16px;
+    grid-template-columns: minmax(64px, 1fr) auto minmax(64px, 1fr);
+  }
+  header .logo { width: 112px; height: 56px; }
+  .menu, .bag {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0;
+    color: #111;
+    cursor: pointer;
+  }
+  .menu { text-align: left; letter-spacing: 1px; }
+  .bag { text-align: right; }
+  .bag b { width: 24px; height: 24px; }
+
+  nav {
+    position: fixed;
+    inset: 92px 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+    padding: 18px 20px 24px;
+    gap: 0;
+    background: #eeeade;
+    border-bottom: 1px solid #aaa59a;
+    box-shadow: 0 18px 32px rgba(0,0,0,.2);
+  }
+  nav.open { display: flex; color: #000; }
+  nav.open a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    color: #000;
+    border-bottom: 1px solid #c8c3b7;
+    font-size: 13px;
+    letter-spacing: 1.4px;
+  }
+  nav.open a:last-child { border-bottom: 0; }
+
+  .heroCopy { padding: 48px 20px 42px; }
+  .hero h1 {
+    margin: 26px 0 22px;
+    font-size: clamp(66px, 22vw, 92px);
+    line-height: .78;
+    overflow-wrap: normal;
+  }
+  .hero .eyebrow { max-width: 290px; line-height: 1.5; }
+  .hero .lede { max-width: 34rem; font-size: 15px; line-height: 1.55; }
+  .brandSlogan { max-width: 100%; letter-spacing: 1.8px; }
+  .cta { min-height: 50px; margin-top: 18px; }
+  .soundtrack { width: 100%; margin-top: 24px; padding: 14px; }
+  .soundtrack audio { height: 40px; }
+
+  .heroCampaign {
+    min-height: 610px;
+    height: 72vh;
+    max-height: 760px;
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, .72fr);
+  }
+  .heroCampaign figcaption { max-width: calc(100% - 16px); line-height: 1.35; }
+
+  .manifesto, .playPrinciples, .shop, .tryOn, .story, .newsletter {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .manifesto { gap: 42px; padding-top: 76px; padding-bottom: 82px; }
+  .manifestoCopy h2 { margin-bottom: 26px; font-size: clamp(48px, 15vw, 68px); }
+  .manifestoCopy .body { font-size: 16px; line-height: 1.6; }
+  .playPrinciples { padding-top: 78px; padding-bottom: 86px; }
+  .principlesIntro { gap: 34px; }
+  .principlesIntro h2 { font-size: clamp(50px, 15vw, 68px); }
+  .principleGrid { margin-top: 48px; }
+  .principleGrid article { min-height: 205px; padding: 24px 18px 28px; }
+
+  .shop { padding-top: 72px; padding-bottom: 88px; }
+  .sectionHead { margin-bottom: 26px; }
+  .sectionHead h2 { font-size: clamp(44px, 14vw, 58px); }
+  .grid { gap: 38px; }
+  .productArt { aspect-ratio: 4 / 4.7; }
+  .productArt button {
+    min-height: 48px;
+    padding: 14px 16px;
+    transform: none;
+  }
+  .productPhoto { object-fit: contain; }
+  .productInfo { gap: 16px; }
+  .productInfo h3 { font-size: 15px; }
+
+  .tryOn { gap: 44px; padding-top: 76px; padding-bottom: 84px; }
+  .tryOn h2 { font-size: clamp(46px, 14vw, 62px); }
+  .privacy { margin-top: 30px; }
+  .fittingRoom { margin: 0; min-height: 0; }
+  .photoStage { min-height: 72vh; max-height: 680px; }
+  .uploadPrompt { width: 100%; min-height: 300px; display: grid; place-content: center; }
+  .changePhoto { min-height: 44px; }
+  .fitControls { padding: 26px 16px 30px; }
+  .lookOptions { grid-template-columns: 1fr; }
+  .lookOptions button { min-height: 58px; padding: 13px 15px; }
+  .fitSlider input { min-height: 34px; }
+
+  .story { gap: 48px; padding-top: 76px; padding-bottom: 82px; }
+  .storyMark { width: min(78vw, 300px); }
+  .story h2 { font-size: clamp(43px, 13vw, 58px); }
+  .newsletter { padding-top: 76px; padding-bottom: 78px; }
+  .newsletter h2 { margin: 18px 0; font-size: clamp(42px, 13vw, 58px); }
+  .newsletter input, .newsletter button { min-height: 50px; }
+  footer { padding: 48px 20px; }
+  footer div { flex-wrap: wrap; justify-content: center; gap: 18px 26px; }
+  footer div a { display: grid; min-height: 44px; place-items: center; }
+}
+
+@media (max-width: 380px) {
+  header { padding: 0 12px; }
+  header .logo { width: 96px; }
+  .bag { font-size: 0; }
+  .bag b { font-size: 11px; }
+  .heroCopy, .manifesto, .playPrinciples, .shop, .tryOn, .story, .newsletter { padding-left: 16px; padding-right: 16px; }
+  .hero h1 { font-size: 64px; }
+  .heroCampaign { min-height: 540px; }
+  .fittingRoom { margin-left: -16px; margin-right: -16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
