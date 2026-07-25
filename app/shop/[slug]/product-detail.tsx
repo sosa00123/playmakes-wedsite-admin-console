@@ -1,0 +1,50 @@
+"use client";
+
+import { useState } from "react";
+import type { Product } from "../catalog";
+import "./product-detail.css";
+
+const sizes = ["XS","S","M","L","XL","XXL"];
+const gallery = [
+  ["Full look", "full"], ["Hoodie detail", "upper"], ["Graphic detail", "graphic"],
+] as const;
+
+export default function ProductDetail({ product }: { product: Product }) {
+  const [view,setView] = useState<(typeof gallery)[number][1]>("full");
+  const [size,setSize] = useState("");
+  const [sizeOpen,setSizeOpen] = useState(false);
+  const [tryOpen,setTryOpen] = useState(false);
+  const [photo,setPhoto] = useState<string | null>(null);
+  const [notice,setNotice] = useState("");
+  const image = product.image;
+
+  function requireSize(action:string) {
+    if (!size) { setNotice("Please select a U.S. size first."); return; }
+    setNotice(action === "cart" ? `${product.name}, size ${size}, was added to your bag.` : "Checkout will be available when pricing is added.");
+  }
+
+  return <main className="detailPage">
+    <header className="detailHeader"><a href="/shop">← Shop</a><a className="detailLogo" href="/"><img src="/playmakers-logo.png" alt="PlayMakers"/></a><span>Hoodies</span></header>
+    <div className="detailLayout">
+      <section className="detailGallery" aria-label="Product image gallery">
+        <div className={`detailMain ${view}`}>{image ? <img src={image} alt={`${product.name} — ${view} view`}/> : <div className="detailFallback">PM</div>}</div>
+        <div className="galleryTabs">{gallery.map(([label,key]) => <button key={key} type="button" aria-pressed={view===key} onClick={()=>setView(key)}>{label}</button>)}</div>
+      </section>
+      <section className="detailInfo">
+        <p className="detailEyebrow">PLAYMAKERS / HOODIES</p>
+        <h1>{product.name}</h1><p className="detailPrice">{product.price}</p>
+        <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
+        <dl><div><dt>Color</dt><dd>{product.color}</dd></div></dl>
+        <div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
+        <div className="sizeGrid">{sizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div>
+        <button className="tryButton" type="button" onClick={()=>setTryOpen(true)}>See Yourself in PlayMakers</button>
+        <div className="buyRow"><button type="button" onClick={()=>requireSize("cart")}>Add to Cart</button><button type="button" onClick={()=>requireSize("buy")}>Buy Now</button></div>
+        {notice && <p className="detailNotice" role="status">{notice}</p>}
+      </section>
+    </div>
+
+    {sizeOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setSizeOpen(false)}><section className="detailModal sizeModal" role="dialog" aria-modal="true" aria-label="US size chart" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setSizeOpen(false)}>×</button><h2>US size chart</h2><h3>Men</h3><div className="chart"><b>Size</b><b>Chest</b><b>Waist</b><span>S</span><span>35–37 in</span><span>29–31 in</span><span>M</span><span>38–40 in</span><span>32–34 in</span><span>L</span><span>41–43 in</span><span>35–37 in</span><span>XL</span><span>44–46 in</span><span>38–40 in</span></div><h3>Women</h3><div className="chart"><b>Size</b><b>Bust</b><b>Waist</b><span>S</span><span>34–35 in</span><span>26–27 in</span><span>M</span><span>36–37 in</span><span>28–29 in</span><span>L</span><span>38–40 in</span><span>30–32 in</span><span>XL</span><span>41–43 in</span><span>33–35 in</span></div><p>If you're between sizes, choose the larger size for a more relaxed fit.</p></section></div>}
+
+    {tryOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setTryOpen(false)}><section className="detailModal tryModal" role="dialog" aria-modal="true" aria-label="See Yourself in PlayMakers" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setTryOpen(false)}>×</button><h2>See Yourself in PlayMakers</h2><p>Your selected product: <b>{product.name}</b></p>{photo ? <div className="tryPreview"><img src={photo} alt="Your uploaded photo"/><img src={image} alt={product.name}/></div> : <label className="uploadBox">Upload your photo<input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0];if(f)setPhoto(URL.createObjectURL(f))}}/></label>}<small>Preview pairs your photo with the exact selected colorway.</small></section></div>}
+  </main>;
+}
