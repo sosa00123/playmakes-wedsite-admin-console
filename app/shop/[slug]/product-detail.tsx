@@ -22,7 +22,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [tryOpen,setTryOpen] = useState(false);
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
-  const image = product.gallery ? (view === "full" ? product.gallery[0] : product.gallery[1]) : product.image;
+  const image = product.colorImages?.[selectedColor] ?? (product.gallery ? (view === "full" ? product.gallery[0] : product.gallery[1]) : product.image);
   const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "tracksuits" ? "Men / Tracksuits" : product.category === "hoodies" ? "Hoodies" : "Shop";
   const availableSizes = product.category === "tracksuits" ? tracksuitSizes : standardSizes;
   const trackColors = catalog.filter((item) => item.category === "tracksuits");
