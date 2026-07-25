@@ -17,6 +17,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
   const image = product.image;
+  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "hoodies" ? "Hoodies" : "Shop";
 
   function requireSize(action:string) {
     if (!size) { setNotice("Please select a U.S. size first."); return; }
@@ -24,14 +25,14 @@ export default function ProductDetail({ product }: { product: Product }) {
   }
 
   return <main className="detailPage">
-    <header className="detailHeader"><a href="/shop">← Shop</a><a className="detailLogo" href="/"><img src="/playmakers-logo.png" alt="PlayMakers"/></a><span>Hoodies</span></header>
+    <header className="detailHeader"><a href="/shop">← Shop</a><a className="detailLogo" href="/"><img src="/playmakers-logo.png" alt="PlayMakers"/></a><span>{categoryLabel}</span></header>
     <div className="detailLayout">
       <section className="detailGallery" aria-label="Product image gallery">
         <div className={`detailMain ${view}`}>{image ? <img src={image} alt={`${product.name} — ${view} view`}/> : <div className="detailFallback">PM</div>}</div>
         <div className="galleryTabs">{gallery.map(([label,key]) => <button key={key} type="button" aria-pressed={view===key} onClick={()=>setView(key)}>{label}</button>)}</div>
       </section>
       <section className="detailInfo">
-        <p className="detailEyebrow">PLAYMAKERS / HOODIES</p>
+        <p className="detailEyebrow">PLAYMAKERS / {categoryLabel.toUpperCase()}</p>
         <h1>{product.name}</h1><p className="detailPrice">{product.price}</p>
         <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
         <dl><div><dt>Color</dt><dd>{product.color}</dd></div></dl>

@@ -6,10 +6,19 @@ export const categories = [
 
 export type Product = { slug:string; name:string; category:string; price:string; color:string; image?:string; art?:string; isNew?:boolean; description?:string };
 const hoodieDescription = "A bold PlayMakers camouflage hoodie and jogger look built for comfort, movement, and making every play count.";
+const womensSetDescription = "A premium PlayMakers cropped hoodie and elastic-waist jogger set with the signature all-over playbook pattern and Make Every Play Count details.";
 
 export const catalog: Product[] = [
   { slug:"aqua-zip-romper", name:"Aqua Zip Romper", category:"women", price:"$88", color:"Playmaker Aqua", image:"/aqua-zip-romper.png", art:"aqua", isNew:true },
   { slug:"royal-flare-set", name:"Royal Flare Set", category:"women", price:"$118", color:"Royal Blue", image:"/royal-flare-set.png", art:"royal", isNew:true },
+  { slug:"womens-crop-set-black-pink-white", name:"PlayMakers Women's Crop Set — Black / Pink / White", category:"women", price:"Price coming soon", color:"Black / Pink / White", image:"/womens-black-pink-white.png", description:womensSetDescription },
+  { slug:"womens-crop-set-black-red-white", name:"PlayMakers Women's Crop Set — Black / Red / White", category:"women", price:"Price coming soon", color:"Black / Red / White", image:"/womens-black-red-white.png", description:womensSetDescription },
+  { slug:"womens-crop-set-black-gold-white", name:"PlayMakers Women's Crop Set — Black / Gold / White", category:"women", price:"Price coming soon", color:"Black / Gold / White", image:"/womens-black-gold-white.png", description:womensSetDescription },
+  { slug:"womens-crop-set-black-white-grey", name:"PlayMakers Women's Crop Set — Black / White / Grey", category:"women", price:"Price coming soon", color:"Black / White / Grey", image:"/womens-black-white-grey.png", description:womensSetDescription },
+  { slug:"womens-crop-set-green-camo-white", name:"PlayMakers Women's Crop Set — Green Camo / White", category:"women", price:"Price coming soon", color:"Green Camo / White", image:"/womens-green-camo-white.png", description:womensSetDescription },
+  { slug:"womens-crop-set-pink-camo-black", name:"PlayMakers Women's Crop Set — Pink Camo / Black", category:"women", price:"Price coming soon", color:"Pink Camo / Black", image:"/womens-pink-camo-black.png", description:womensSetDescription },
+  { slug:"womens-crop-set-white-black-pink", name:"PlayMakers Women's Crop Set — White / Black / Pink", category:"women", price:"Price coming soon", color:"White / Black / Pink", image:"/womens-white-black-pink.png", description:womensSetDescription },
+  { slug:"womens-crop-set-white-pink-black", name:"PlayMakers Women's Crop Set — White / Pink / Black", category:"women", price:"Price coming soon", color:"White / Pink / Black", image:"/womens-white-pink-black.png", description:womensSetDescription },
   { slug:"play-count-camo-hoodie", name:"Play Count Camo Hoodie", category:"hoodies", price:"$108", color:"Field Camo", image:"/camo-play-count-hoodie.png", art:"camo", isNew:true },
   { slug:"black-camo-hoodie", name:"Black Camo Hoodie", category:"hoodies", price:"$108", color:"Black Camo", image:"/black-camo-hoodie.png", art:"blackCamo" },
   { slug:"playmakers-hoodie-red-black", name:"PlayMakers Hoodie — Red & Black", category:"hoodies", price:"Price coming soon", color:"Red & Black", image:"/hoodie-red-black.png", description:hoodieDescription },
