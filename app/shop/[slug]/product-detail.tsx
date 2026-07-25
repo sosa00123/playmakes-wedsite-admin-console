@@ -17,7 +17,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
   const image = product.image;
-  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "hoodies" ? "Hoodies" : "Shop";
+  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "men" ? "Men's Collection" : product.category === "hoodies" ? "Hoodies" : "Shop";
 
   function requireSize(action:string) {
     if (!size) { setNotice("Please select a U.S. size first."); return; }
