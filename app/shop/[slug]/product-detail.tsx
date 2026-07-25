@@ -5,6 +5,7 @@ import { catalog, type Product } from "../catalog";
 import "./product-detail.css";
 import "./tracksuit-detail.css";
 import "./product-mobile.css";
+import "./romper-color.css";
 
 const standardSizes = ["XS","S","M","L","XL","XXL"];
 const tracksuitSizes = ["S","M","L","XL","2XL","3XL"];
@@ -16,6 +17,8 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [view,setView] = useState<(typeof gallery)[number][1]>("full");
   const [size,setSize] = useState("");
   const [sizeOpen,setSizeOpen] = useState(false);
+  const [colorOpen,setColorOpen] = useState(false);
+  const [selectedColor,setSelectedColor] = useState(product.color);
   const [tryOpen,setTryOpen] = useState(false);
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
@@ -27,7 +30,7 @@ export default function ProductDetail({ product }: { product: Product }) {
 
   function requireSize(action:string) {
     if (!size) { setNotice("Please select a U.S. size first."); return; }
-    setNotice(action === "cart" ? `${product.name}, size ${size}, was added to your bag.` : "Checkout will be available when pricing is added.");
+    setNotice(action === "cart" ? `${product.name} in ${selectedColor}, size ${size}, was added to your bag.` : product.price === "Price coming soon" ? "Checkout will be available when pricing is added." : `${product.name} in ${selectedColor}, size ${size}, is ready for checkout.`);
   }
 
   return <main className="detailPage">
@@ -41,7 +44,8 @@ export default function ProductDetail({ product }: { product: Product }) {
         <p className="detailEyebrow">PLAYMAKERS / {categoryLabel.toUpperCase()}</p>
         <h1>{product.name}</h1><p className="detailPrice">{product.price}</p>
         <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
-        <dl><div><dt>Color</dt><dd>{product.color}</dd></div></dl>
+        <dl><div><dt>Color</dt><dd>{selectedColor}</dd></div></dl>
+        {product.colorOptions && <button className="colorPickerTrigger" type="button" onClick={()=>setColorOpen(true)}>Choose a color <span>View all {product.colorOptions.length} colors</span></button>}
         {product.category === "tracksuits" && <div className="colorSelector"><strong>Color</strong><div>{trackColors.map((item) => <a key={item.slug} href={`/shop/${item.slug}`} aria-current={item.slug === product.slug ? "page" : undefined}>{item.color}</a>)}</div></div>}
         <div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
         <div className="sizeGrid">{availableSizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div>
@@ -54,6 +58,8 @@ export default function ProductDetail({ product }: { product: Product }) {
     {relatedProducts.length > 0 && <section className="relatedProducts"><p>KEEP THE PLAY MOVING</p><h2>Related products</h2><div>{relatedProducts.map((item) => <a key={item.slug} href={`/shop/${item.slug}`}><img src={item.image} alt=""/><span>{item.name}</span><strong>{item.price}</strong></a>)}</div></section>}
 
     {sizeOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setSizeOpen(false)}><section className="detailModal sizeModal" role="dialog" aria-modal="true" aria-label="US size chart" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setSizeOpen(false)}>×</button><h2>US size chart</h2><h3>Men</h3><div className="chart"><b>Size</b><b>Chest</b><b>Waist</b><span>S</span><span>35–37 in</span><span>29–31 in</span><span>M</span><span>38–40 in</span><span>32–34 in</span><span>L</span><span>41–43 in</span><span>35–37 in</span><span>XL</span><span>44–46 in</span><span>38–40 in</span></div><h3>Women</h3><div className="chart"><b>Size</b><b>Bust</b><b>Waist</b><span>S</span><span>34–35 in</span><span>26–27 in</span><span>M</span><span>36–37 in</span><span>28–29 in</span><span>L</span><span>38–40 in</span><span>30–32 in</span><span>XL</span><span>41–43 in</span><span>33–35 in</span></div><p>If you're between sizes, choose the larger size for a more relaxed fit.</p></section></div>}
+
+    {colorOpen && product.colorOptions && product.colorGuideImage && <div className="modalBackdrop" role="presentation" onClick={()=>setColorOpen(false)}><section className="detailModal colorModal" role="dialog" aria-modal="true" aria-labelledby="color-picker-title" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setColorOpen(false)} aria-label="Close color chooser">×</button><p className="detailEyebrow">PLAYMAKERS / WOMEN'S ROMPERS</p><h2 id="color-picker-title">Choose your color</h2><img className="colorGuideImage" src={product.colorGuideImage} alt="PlayMakers zip romper color options in pink, aqua, yellow, and lavender"/><div className="colorOptionGrid">{product.colorOptions.map(color=><button key={color} type="button" aria-pressed={selectedColor===color} onClick={()=>{setSelectedColor(color);setColorOpen(false);setNotice("")}}>{color}</button>)}</div></section></div>}
 
     {tryOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setTryOpen(false)}><section className="detailModal tryModal" role="dialog" aria-modal="true" aria-label="See Yourself in PlayMakers" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setTryOpen(false)}>×</button><h2>See Yourself in PlayMakers</h2><p>Your selected product: <b>{product.name}</b></p>{photo ? <div className="tryPreview"><img src={photo} alt="Your uploaded photo"/><img src={image} alt={product.name}/></div> : <label className="uploadBox">Upload your photo<input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0];if(f)setPhoto(URL.createObjectURL(f))}}/></label>}<small>Preview pairs your photo with the exact selected colorway.</small></section></div>}
   </main>;
