@@ -13,6 +13,7 @@ const catalog = [
   { name: "Aqua Zip Romper", category: "women", price: "$88", color: "Playmaker Aqua", image: "/aqua-zip-romper.png", art: "aqua", isNew: true },
   { name: "Royal Flare Set", category: "women", price: "$118", color: "Royal Blue", image: "/royal-flare-set.png", art: "royal", isNew: true },
   { name: "Play Count Camo Hoodie", category: "hoodies", price: "$108", color: "Field Camo", image: "/camo-play-count-hoodie.png", art: "camo", isNew: true },
+  { name: "Black Camo Hoodie", category: "hoodies", price: "$108", color: "Black Camo", image: "/black-camo-hoodie.png", art: "blackCamo" },
   { name: "Midnight Play Hoodie", category: "hoodies", price: "$98", color: "Midnight Black", art: "hoodieBlack" },
   { name: "Starting Five Tee", category: "tshirts", price: "$48", color: "Chalk", art: "teeChalk", isNew: true },
   { name: "Play Count Crop Tee", category: "tshirts", price: "$46", color: "Power Pink", art: "teePink" },
