@@ -5,7 +5,7 @@ import type { Product } from "../catalog";
 import "./product-detail.css";
 import "./tracksuit-detail.css";
 
-const sizes = ["S","M","L","XL","2XL","3XL"];
+const sizes = ["XS","S","M","L","XL","XXL"];
 const gallery = [
   ["Full look", "full"], ["Hoodie detail", "upper"], ["Graphic detail", "graphic"],
 ] as const;
@@ -18,8 +18,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
   const image = product.image;
-  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "tracksuits" ? "Men / Tracksuits" : product.category === "hoodies" ? "Hoodies" : "Shop";
-  const trackColors = catalog.filter((item) => item.category === "tracksuits");
+  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "hoodies" ? "Hoodies" : "Shop";
   const relatedProducts = catalog.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0,3);
 
   function requireSize(action:string) {
@@ -39,7 +38,6 @@ export default function ProductDetail({ product }: { product: Product }) {
         <h1>{product.name}</h1><p className="detailPrice">{product.price}</p>
         <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
         <dl><div><dt>Color</dt><dd>{product.color}</dd></div></dl>
-        {product.category === "tracksuits" && <div className="colorSelector"><strong>Color</strong><div>{trackColors.map((item) => <a key={item.slug} href={`/shop/${item.slug}`} aria-current={item.slug === product.slug ? "page" : undefined}>{item.color}</a>)}</div></div>}
         <div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
         <div className="sizeGrid">{sizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div>
         <button className="tryButton" type="button" onClick={()=>setTryOpen(true)}>See Yourself in PlayMakers</button>

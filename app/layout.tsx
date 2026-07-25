@@ -15,17 +15,6 @@ import "./splash.css";
 export const metadata: Metadata = {
   title: "Playmakers — Make Every Play Count",
   description: "Make Every Play Count. Elevated everyday uniforms for people who create momentum.",
-  openGraph: {
-    title: "PlayMakers Men's Windbreaker Collection",
-    description: "Four new colorways. Make Every Play Count.",
-    images: ["https://www.wearplaymakers.com/og.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PlayMakers Men's Windbreaker Collection",
-    description: "Four new colorways. Make Every Play Count.",
-    images: ["https://www.wearplaymakers.com/og.png"],
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
