@@ -12,9 +12,11 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(0);
   const [photo, setPhoto] = useState<string | null>(null);
-  const [look, setLook] = useState("hoodie");
   const [fit, setFit] = useState(100);
   const [sizeChart, setSizeChart] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
+  const [tryOnStarted, setTryOnStarted] = useState(false);
+  const [tryOnMessage, setTryOnMessage] = useState("");
 
   useEffect(() => {
     if (!sizeChart) return;
@@ -25,10 +27,32 @@ export default function Home() {
   }, [sizeChart]);
 
   function loadPhoto(file?: File) {
+    if (selectedProduct === null) {
+      setTryOnMessage("Please select a product before uploading.");
+      return;
+    }
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
     reader.onload = () => setPhoto(String(reader.result));
     reader.readAsDataURL(file);
+  }
+
+  function selectForTryOn(index: number) {
+    setSelectedProduct(index);
+    setTryOnStarted(false);
+    setTryOnMessage("");
+    setPhoto(null);
+    window.setTimeout(() => document.getElementById("try-on")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  }
+
+  function launchTryOn() {
+    if (selectedProduct === null) {
+      setTryOnMessage("Please select a product before uploading.");
+      return;
+    }
+    setTryOnMessage("");
+    setTryOnStarted(true);
+    window.setTimeout(() => document.querySelector(".photoStage")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   }
 
   return (
@@ -80,9 +104,10 @@ export default function Home() {
       <section className="shop" id="shop">
         <div className="sectionHead"><div><p>02 / THE STARTING LINEUP</p><h2>Latest drop</h2></div><a href="#shop">Shop all →</a></div>
         <div className="grid">
-          {products.map((p, i) => <article className="product" key={p.name}>
+          {products.map((p, i) => <article className={`product ${selectedProduct === i ? "selectedForTryOn" : ""}`} key={p.name}>
             <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
             <div className="productInfo"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><strong>{p.price}</strong></div>
+            <button className="tryOnSelect" type="button" onClick={() => selectForTryOn(i)} aria-pressed={selectedProduct === i}>{selectedProduct === i ? "Selected for try-on ✓" : "Select for try-on"}</button>
           </article>)}
         </div>
       </section>
@@ -91,23 +116,22 @@ export default function Home() {
         <div className="tryIntro">
           <p className="eyebrow">VIRTUAL FITTING ROOM / BETA</p>
           <h2>See yourself<br/><em>in PlayMakers.</em></h2>
-          <p>Upload a clear, front-facing photo and try on the starting lineup. Adjust the fit until the piece sits just right.</p>
+          <p>Select a product from the latest drop, then launch the fitting room and upload a clear, front-facing photo.</p>
+          <button className="launchTryOn" type="button" onClick={launchTryOn}>See Yourself in PlayMakers <span>↗</span></button>
+          {selectedProduct !== null && <p className="selectedProductLabel">Selected: <strong>{products[selectedProduct].name}</strong></p>}
+          {tryOnMessage && <p className="tryOnMessage" role="alert">{tryOnMessage}</p>}
           <div className="privacy"><span>◉</span><div><strong>Your photo stays yours.</strong><small>Everything happens in your browser. Nothing is uploaded or saved.</small></div></div>
         </div>
         <div className="fittingRoom">
           <div className={`photoStage ${photo ? "hasPhoto" : ""}`}>
-            {photo ? <><img src={photo} alt="Your uploaded fitting-room preview"/><div className={`wearable wearable-${look}`} style={{"--fit": fit / 100} as React.CSSProperties}><span>PM</span></div></> : <label className="uploadPrompt">
+            {photo && selectedProduct !== null ? <><img src={photo} alt={`Your uploaded preview wearing ${products[selectedProduct].name}`}/><div className={`wearable wearable-product preview-${products[selectedProduct].cls}`} style={{"--fit": fit / 100} as React.CSSProperties}><span>{products[selectedProduct].name}</span></div></> : tryOnStarted && selectedProduct !== null ? <label className="uploadPrompt">
               <span className="uploadIcon">＋</span><strong>ADD YOUR PHOTO</strong><small>Best with a full-body, front-facing photo</small><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => loadPhoto(e.target.files?.[0])}/>
-            </label>}
+            </label> : <div className="tryOnStandby"><span>01</span><strong>{selectedProduct === null ? "SELECT A PRODUCT" : "READY TO TRY IT ON"}</strong><small>{selectedProduct === null ? "Choose an item from the latest drop first." : `Click “See Yourself in PlayMakers” to continue with ${products[selectedProduct].name}.`}</small></div>}
             {photo && <button className="changePhoto" onClick={() => setPhoto(null)}>Change photo</button>}
           </div>
           <div className="fitControls">
             <button className="sizeChartTrigger" type="button" onClick={() => setSizeChart(true)} aria-haspopup="dialog">US size chart <span>↗</span></button>
-            <fieldset><legend>Choose your look</legend><div className="lookOptions">
-              <button className={look === "hoodie" ? "active" : ""} onClick={() => setLook("hoodie")}><i className="swatch midnight"/>Fourth Quarter<br/><small>Midnight hoodie</small></button>
-              <button className={look === "tee" ? "active" : ""} onClick={() => setLook("tee")}><i className="swatch chalk"/>Starting Five<br/><small>Chalk tee</small></button>
-              <button className={look === "cobalt" ? "active" : ""} onClick={() => setLook("cobalt")}><i className="swatch cobalt"/>Game Day<br/><small>Cobalt layer</small></button>
-            </div></fieldset>
+            <div className="selectedPreviewProduct">{selectedProduct !== null ? <><span>Selected product</span><img src={products[selectedProduct].img} alt=""/><strong>{products[selectedProduct].name}</strong><small>{products[selectedProduct].color}</small></> : <><span>Selected product</span><strong>None selected</strong><small>Choose an item above to begin.</small></>}</div>
             <label className="fitSlider">Adjust preview size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
             <p className="previewNote">Style preview only. Color and placement may vary from the final fit.</p>
           </div>
