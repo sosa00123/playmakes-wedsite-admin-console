@@ -3,8 +3,9 @@
 import { useState } from "react";
 import type { Product } from "../catalog";
 import "./product-detail.css";
+import "./tracksuit-detail.css";
 
-const sizes = ["XS","S","M","L","XL","XXL"];
+const sizes = ["S","M","L","XL","2XL","3XL"];
 const gallery = [
   ["Full look", "full"], ["Hoodie detail", "upper"], ["Graphic detail", "graphic"],
 ] as const;
@@ -17,7 +18,9 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [photo,setPhoto] = useState<string | null>(null);
   const [notice,setNotice] = useState("");
   const image = product.image;
-  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "men" ? "Men's Collection" : product.category === "hoodies" ? "Hoodies" : "Shop";
+  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "tracksuits" ? "Men / Tracksuits" : product.category === "hoodies" ? "Hoodies" : "Shop";
+  const trackColors = catalog.filter((item) => item.category === "tracksuits");
+  const relatedProducts = catalog.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0,3);
 
   function requireSize(action:string) {
     if (!size) { setNotice("Please select a U.S. size first."); return; }
@@ -36,13 +39,16 @@ export default function ProductDetail({ product }: { product: Product }) {
         <h1>{product.name}</h1><p className="detailPrice">{product.price}</p>
         <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
         <dl><div><dt>Color</dt><dd>{product.color}</dd></div></dl>
+        {product.category === "tracksuits" && <div className="colorSelector"><strong>Color</strong><div>{trackColors.map((item) => <a key={item.slug} href={`/shop/${item.slug}`} aria-current={item.slug === product.slug ? "page" : undefined}>{item.color}</a>)}</div></div>}
         <div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
         <div className="sizeGrid">{sizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div>
         <button className="tryButton" type="button" onClick={()=>setTryOpen(true)}>See Yourself in PlayMakers</button>
         <div className="buyRow"><button type="button" onClick={()=>requireSize("cart")}>Add to Cart</button><button type="button" onClick={()=>requireSize("buy")}>Buy Now</button></div>
         {notice && <p className="detailNotice" role="status">{notice}</p>}
+        <div className="serviceInfo"><details open><summary>Shipping information</summary><p>Free standard shipping on U.S. orders over $150. Tracking is sent as soon as your order leaves the PlayMakers lineup.</p></details><details><summary>Return policy</summary><p>Unworn items with original tags may be returned within 30 days of delivery.</p></details></div>
       </section>
     </div>
+    {relatedProducts.length > 0 && <section className="relatedProducts"><p>KEEP THE PLAY MOVING</p><h2>Related products</h2><div>{relatedProducts.map((item) => <a key={item.slug} href={`/shop/${item.slug}`}><img src={item.image} alt=""/><span>{item.name}</span><strong>{item.price}</strong></a>)}</div></section>}
 
     {sizeOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setSizeOpen(false)}><section className="detailModal sizeModal" role="dialog" aria-modal="true" aria-label="US size chart" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setSizeOpen(false)}>×</button><h2>US size chart</h2><h3>Men</h3><div className="chart"><b>Size</b><b>Chest</b><b>Waist</b><span>S</span><span>35–37 in</span><span>29–31 in</span><span>M</span><span>38–40 in</span><span>32–34 in</span><span>L</span><span>41–43 in</span><span>35–37 in</span><span>XL</span><span>44–46 in</span><span>38–40 in</span></div><h3>Women</h3><div className="chart"><b>Size</b><b>Bust</b><b>Waist</b><span>S</span><span>34–35 in</span><span>26–27 in</span><span>M</span><span>36–37 in</span><span>28–29 in</span><span>L</span><span>38–40 in</span><span>30–32 in</span><span>XL</span><span>41–43 in</span><span>33–35 in</span></div><p>If you're between sizes, choose the larger size for a more relaxed fit.</p></section></div>}
 

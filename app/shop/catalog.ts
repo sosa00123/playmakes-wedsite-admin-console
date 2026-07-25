@@ -1,7 +1,7 @@
 export const categories = [
   ["new", "New arrivals"], ["hoodies", "Hoodies"], ["tshirts", "T-shirts"],
   ["joggers", "Joggers"], ["shorts", "Shorts"], ["women", "Women's collection"],
-  ["men", "Men's collection"], ["accessories", "Accessories"],
+  ["tracksuits", "Men > Tracksuits"], ["accessories", "Accessories"],
 ] as const;
 
 export type Product = { slug:string; name:string; category:string; price:string; color:string; image?:string; art?:string; isNew?:boolean; description?:string };
@@ -12,10 +12,10 @@ const mensWindbreakerDescription = "A lightweight PlayMakers men's windbreaker a
 export const catalog: Product[] = [
   { slug:"aqua-zip-romper", name:"Aqua Zip Romper", category:"women", price:"$88", color:"Playmaker Aqua", image:"/aqua-zip-romper.png", art:"aqua", isNew:true },
   { slug:"royal-flare-set", name:"Royal Flare Set", category:"women", price:"$118", color:"Royal Blue", image:"/royal-flare-set.png", art:"royal", isNew:true },
-  { slug:"mens-windbreaker-set-black", name:"PlayMakers Men's Windbreaker Set — Black", category:"men", price:"Price coming soon", color:"Black / White", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
-  { slug:"mens-windbreaker-set-royal-blue", name:"PlayMakers Men's Windbreaker Set — Royal Blue", category:"men", price:"Price coming soon", color:"Royal Blue / White", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
-  { slug:"mens-windbreaker-set-red", name:"PlayMakers Men's Windbreaker Set — Red", category:"men", price:"Price coming soon", color:"Red / White", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
-  { slug:"mens-windbreaker-set-silver", name:"PlayMakers Men's Windbreaker Set — Silver", category:"men", price:"Price coming soon", color:"Silver / Navy", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
+  { slug:"signature-tracksuit-black", name:"PlayMakers Signature Tracksuit — Black", category:"tracksuits", price:"Price coming soon", color:"Black", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
+  { slug:"signature-tracksuit-royal-blue", name:"PlayMakers Signature Tracksuit — Royal Blue", category:"tracksuits", price:"Price coming soon", color:"Royal Blue", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
+  { slug:"signature-tracksuit-red", name:"PlayMakers Signature Tracksuit — Red", category:"tracksuits", price:"Price coming soon", color:"Red", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
+  { slug:"signature-tracksuit-light-gray", name:"PlayMakers Signature Tracksuit — Light Gray", category:"tracksuits", price:"Price coming soon", color:"Light Gray", image:"/mens-windbreaker-collection.png", description:mensWindbreakerDescription, isNew:true },
   { slug:"womens-crop-set-black-pink-white", name:"PlayMakers Women's Crop Set — Black / Pink / White", category:"women", price:"Price coming soon", color:"Black / Pink / White", image:"/womens-black-pink-white.png", description:womensSetDescription },
   { slug:"womens-crop-set-black-red-white", name:"PlayMakers Women's Crop Set — Black / Red / White", category:"women", price:"Price coming soon", color:"Black / Red / White", image:"/womens-black-red-white.png", description:womensSetDescription },
   { slug:"womens-crop-set-black-gold-white", name:"PlayMakers Women's Crop Set — Black / Gold / White", category:"women", price:"Price coming soon", color:"Black / Gold / White", image:"/womens-black-gold-white.png", description:womensSetDescription },
