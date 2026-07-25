@@ -70,7 +70,7 @@ export default function Home() {
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="mobile-navigation">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
         <nav id="mobile-navigation" className={menu ? "open" : ""}>
-          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="#shop" onClick={() => setMenu(false)}>Shop</a><a href="#try-on" onClick={() => setMenu(false)}>Try it on</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
+          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="/shop" onClick={() => setMenu(false)}>Shop</a><a href="#try-on" onClick={() => setMenu(false)}>Try it on</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
         </nav>
         <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>
       </header>
@@ -81,7 +81,7 @@ export default function Home() {
           <h1>PLAY<br/><i>MAKERS.</i></h1>
           <p className="brandSlogan">MAKE EVERY PLAY COUNT.</p>
           <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
-          <a className="cta light" href="#shop">Shop the drop <span>↗</span></a>
+          <a className="cta light" href="/shop">Shop now <span>↗</span></a>
           <div className="soundtrack">
             <div><span className="soundPulse" aria-hidden="true">♪</span><p><strong>PLAYMAKERS SOUNDTRACK</strong><small>Press play to set the tone</small></p></div>
             <audio controls preload="metadata" src="/playmakers-theme.mp3">Your browser does not support audio playback.</audio>
@@ -110,7 +110,7 @@ export default function Home() {
       </section>
 
       <section className="shop" id="shop">
-        <div className="sectionHead"><div><p>02 / THE STARTING LINEUP</p><h2>Latest drop</h2></div><a href="#shop">Shop all →</a></div>
+        <div className="sectionHead"><div><p>02 / FEATURED PLAYMAKERS</p><h2>Featured lineup</h2></div><a href="/shop">Shop now →</a></div>
         <div className="grid">
           {products.map((p, i) => <article className={`product ${selectedProduct === i ? "selectedForTryOn" : ""}`} key={p.name}>
             <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
