@@ -4,6 +4,7 @@ import { useState } from "react";
 import { catalog, type Product } from "../catalog";
 import "./product-detail.css";
 import "./tracksuit-detail.css";
+import "./product-mobile.css";
 
 const standardSizes = ["XS","S","M","L","XL","XXL"];
 const tracksuitSizes = ["S","M","L","XL","2XL","3XL"];
