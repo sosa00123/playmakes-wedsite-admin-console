@@ -17,6 +17,20 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
   const [tryOnStarted, setTryOnStarted] = useState(false);
   const [tryOnMessage, setTryOnMessage] = useState("");
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("playmakers-splash-seen")) {
+        setShowSplash(false);
+        return;
+      }
+      sessionStorage.setItem("playmakers-splash-seen", "1");
+    } catch {}
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setShowSplash(false), reducedMotion ? 150 : 1700);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!sizeChart) return;
@@ -57,6 +71,7 @@ export default function Home() {
 
   return (
     <main>
+      {showSplash && <div className="splashScreen" aria-hidden="true"><div className="splashLogo"><img src="/playmakers-logo.png" alt=""/><span>MAKE EVERY PLAY COUNT</span></div></div>}
       <div className="ticker"><span>Free shipping over $150</span><span>Make Every Play Count</span><span>Easy returns in 30 days</span></div>
       <header>
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="mobile-navigation">{menu ? "Close" : "Menu"}</button>
