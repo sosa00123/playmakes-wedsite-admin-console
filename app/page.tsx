@@ -20,13 +20,6 @@ export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("playmakers-splash-seen")) {
-        setShowSplash(false);
-        return;
-      }
-      sessionStorage.setItem("playmakers-splash-seen", "1");
-    } catch {}
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setTimeout(() => setShowSplash(false), reducedMotion ? 150 : 1700);
     return () => window.clearTimeout(timer);

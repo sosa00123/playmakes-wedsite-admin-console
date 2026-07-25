@@ -10,11 +10,26 @@
 }
 
 .splashLogo {
+  position: relative;
+  overflow: hidden;
   display: grid;
   place-items: center;
   gap: 12px;
   width: min(68vw, 420px);
   animation: splashFlash 1.25s ease-out both;
+}
+
+.splashLogo::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto -35% -45%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+  transform: skewX(-18deg);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: splashSweep 1.05s .25s ease-in-out both;
 }
 
 .splashLogo img {
@@ -45,7 +60,11 @@
   100% { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
-.splash-seen .splashScreen { display: none !important; }
+@keyframes splashSweep {
+  0% { left: -45%; opacity: 0; }
+  15% { opacity: .9; }
+  100% { left: 120%; opacity: 0; }
+}
 
 @media (max-width: 600px) {
   .splashLogo { width: min(78vw, 330px); gap: 8px; }
@@ -56,4 +75,5 @@
 @media (prefers-reduced-motion: reduce) {
   .splashScreen { opacity: 0; pointer-events: none; animation: none !important; }
   .splashLogo { animation: none !important; }
+  .splashLogo::after { animation: none !important; display: none; }
 }

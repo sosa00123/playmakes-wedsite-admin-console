@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><head><script dangerouslySetInnerHTML={{__html:"try{if(sessionStorage.getItem('playmakers-splash-seen'))document.documentElement.classList.add('splash-seen')}catch(e){}"}} /></head><body>{children}</body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }
