@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const products = [
   { name: "Aqua Zip Romper", type: "Ribbed stretch knit", price: "$88", color: "Playmaker Aqua", cls: "romper", img: "/aqua-zip-romper.png" },
@@ -9,6 +9,7 @@ const products = [
 ];
 
 export default function Home() {
+  const soundtrackRef = useRef<HTMLAudioElement>(null);
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(0);
   const [photo, setPhoto] = useState<string | null>(null);
@@ -23,6 +24,28 @@ export default function Home() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setTimeout(() => setShowSplash(false), reducedMotion ? 150 : 1700);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const soundtrack = soundtrackRef.current;
+    if (!soundtrack) return;
+
+    soundtrack.volume = 0.55;
+    const startSoundtrack = () => {
+      void soundtrack.play().catch(() => {});
+      document.removeEventListener("pointerdown", startSoundtrack);
+      document.removeEventListener("keydown", startSoundtrack);
+    };
+
+    void soundtrack.play().catch(() => {
+      document.addEventListener("pointerdown", startSoundtrack, { once: true });
+      document.addEventListener("keydown", startSoundtrack, { once: true });
+    });
+
+    return () => {
+      document.removeEventListener("pointerdown", startSoundtrack);
+      document.removeEventListener("keydown", startSoundtrack);
+    };
   }, []);
 
   useEffect(() => {
@@ -84,7 +107,7 @@ export default function Home() {
           <a className="cta light" href="/shop">Shop now <span>↗</span></a>
           <div className="soundtrack">
             <div><span className="soundPulse" aria-hidden="true">♪</span><p><strong>PLAYMAKERS SOUNDTRACK</strong><small>Press play to set the tone</small></p></div>
-            <audio controls preload="metadata" src="/playmakers-theme.mp3">Your browser does not support audio playback.</audio>
+            <audio ref={soundtrackRef} autoPlay controls loop preload="auto" src="/playmakers-theme.mp3">Your browser does not support audio playback.</audio>
           </div>
         </div>
         <div className="heroCampaign" aria-label="PlayMakers campaign models">
