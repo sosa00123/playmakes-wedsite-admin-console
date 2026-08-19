@@ -24,13 +24,15 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [notice,setNotice] = useState("");
   const selectedGallery = product.colorGalleries?.[selectedColor] ?? product.gallery;
   const image = product.colorImages?.[selectedColor] ?? (selectedGallery ? (view === "full" ? selectedGallery[0] : selectedGallery[1]) : product.image);
-  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "tracksuits" ? "Men / Tracksuits" : product.category === "hoodies" ? "Hoodies" : "Shop";
+  const categoryLabel = product.category === "women" ? "Women's Collection" : product.category === "tracksuits" ? "Men / Tracksuits" : product.category === "hoodies" ? "Hoodies" : product.category === "accessories" ? "Accessories" : "Shop";
+  const requiresSize = product.category !== "accessories";
   const availableSizes = product.category === "tracksuits" ? tracksuitSizes : standardSizes;
   const relatedProducts = catalog.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0,3);
 
   function requireSize(action:string) {
-    if (!size) { setNotice("Please select a U.S. size first."); return; }
-    setNotice(action === "cart" ? `${product.name} in ${selectedColor}, size ${size}, was added to your bag.` : product.price === "Price coming soon" ? "Checkout will be available when pricing is added." : `${product.name} in ${selectedColor}, size ${size}, is ready for checkout.`);
+    if (requiresSize && !size) { setNotice("Please select a U.S. size first."); return; }
+    const selection = requiresSize ? `${selectedColor}, size ${size}` : selectedColor;
+    setNotice(action === "cart" ? `${product.name} in ${selection} was added to your bag.` : product.price === "Price coming soon" ? "Checkout will be available when pricing is added." : `${product.name} in ${selection} is ready for checkout.`);
   }
 
   return <main className="detailPage">
@@ -46,8 +48,8 @@ export default function ProductDetail({ product }: { product: Product }) {
         <p className="detailDescription">{product.description ?? "A signature PlayMakers piece designed for everyday comfort and standout style."}</p>
         <dl><div><dt>Color</dt><dd>{selectedColor}</dd></div></dl>
         {product.colorOptions && <button className="colorPickerTrigger" type="button" onClick={()=>setColorOpen(true)}>Choose a color <span>View all {product.colorOptions.length} colors</span></button>}
-        <div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
-        <div className="sizeGrid">{availableSizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div>
+        {requiresSize && <><div className="sizeHead"><strong>U.S. size</strong><button type="button" onClick={()=>setSizeOpen(true)}>US size chart</button></div>
+        <div className="sizeGrid">{availableSizes.map(item => <button key={item} type="button" aria-pressed={size===item} onClick={()=>{setSize(item);setNotice("")}}>{item}</button>)}</div></>}
         <button className="tryButton" type="button" onClick={()=>setTryOpen(true)}>See Yourself in PlayMakers</button>
         <div className="buyRow"><button type="button" onClick={()=>requireSize("cart")}>Add to Cart</button><button type="button" onClick={()=>requireSize("buy")}>Buy Now</button></div>
         {notice && <p className="detailNotice" role="status">{notice}</p>}

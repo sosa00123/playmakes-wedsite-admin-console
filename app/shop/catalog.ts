@@ -12,6 +12,7 @@ const tracksuitColors = ["Black","Royal Blue","Red","Light Gray"];
 const tracksuitGalleries = {"Black":["/tracksuit-black-model.webp","/tracksuit-black-flat.webp"],"Royal Blue":["/tracksuit-blue-model.webp","/tracksuit-blue-flat.webp"],"Red":["/tracksuit-red-model.webp","/tracksuit-red-flat.webp"],"Light Gray":["/tracksuit-gray-model.webp","/tracksuit-gray-flat.webp"]};
 const crownSetColors = ["Black / Pink","Black / White","Black / Red"];
 const crownSetGalleries = {"Black / Pink":["/crown-set-black-pink.webp","/crown-set-black-pink-detail.webp"],"Black / White":["/crown-set-black-white.webp","/crown-set-color-guide.webp"],"Black / Red":["/crown-set-black-red.webp","/crown-set-color-guide.webp"]};
+const duffelDescription = "A premium women's signature duffel in matte black with blush pink accents, rose-gold hardware, quilted side panels, a padded shoulder strap, and organized compartments for shoes, a laptop, cosmetics, and everyday essentials.";
 
 export const catalog: Product[] = [
   { slug:"aqua-zip-romper", name:"PlayMakers Zip Romper", category:"women", price:"$88", color:"Black", colorOptions:["Black","Pink","White"], colorGuideImage:"/romper-color-guide-new.webp", colorImages:{"Black":"/romper-black-model.webp","Pink":"/romper-pink-model.webp","White":"/romper-white-model.webp"}, image:"/romper-black-model.webp", art:"aqua", isNew:true, description:"A sculpted rib-knit romper with a flattering zip front, short sleeves, and signature PlayMakers graphics." },
@@ -43,6 +44,7 @@ export const catalog: Product[] = [
   { slug:"camo-game-jogger", name:"Camo Game Jogger", category:"joggers", price:"$88", color:"Field Camo", art:"joggerCamo", isNew:true },
   { slug:"black-gold-court-short", name:"Black / Gold Court Short", category:"shorts", price:"$64", color:"Black + Gold", art:"shortGold", isNew:true },
   { slug:"aqua-motion-short", name:"Aqua Motion Short", category:"shorts", price:"$58", color:"Playmaker Aqua", art:"shortAqua" },
+  { slug:"womens-signature-duffel", name:"PlayMakers Women's Signature Duffel", category:"accessories", price:"Price coming soon", color:"Matte Black / Blush Pink", image:"/womens-signature-duffel.png", description:duffelDescription },
   { slug:"pm-crown-cap", name:"PM Crown Cap", category:"accessories", price:"$36", color:"Black", art:"cap" },
   { slug:"playbook-tote", name:"Playbook Tote", category:"accessories", price:"$42", color:"Natural Canvas", art:"tote" },
 ];
