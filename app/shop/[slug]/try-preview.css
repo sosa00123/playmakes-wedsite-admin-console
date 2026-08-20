@@ -1,0 +1,13 @@
+.tryModal .tryPreview{position:relative;display:block;height:440px;margin:20px 0;overflow:hidden;background:#111}
+.tryModal .tryPerson{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.tryGarment{--try-scale:1;--try-x:0%;--try-y:0%;--try-rotate:0deg;position:absolute;z-index:2;left:50%;top:48%;width:48%;height:48%;overflow:hidden;transform:translate(calc(-50% + var(--try-x)),calc(-50% + var(--try-y))) rotate(var(--try-rotate)) scale(var(--try-scale));transform-origin:center;mix-blend-mode:screen;filter:drop-shadow(0 10px 8px #0005);pointer-events:none}
+.tryModal .tryGarment img{width:100%;height:100%;object-fit:contain;background:transparent}
+.tryGarmentHoodie{width:54%;height:46%;top:43%}
+.tryModal .tryGarmentHoodie img{width:200%;max-width:none;object-fit:contain;object-position:left center}
+.tryChange{position:absolute;z-index:3;top:12px;right:12px;border:0;padding:10px 12px;background:#fff;text-transform:uppercase;font-size:9px;font-weight:900}
+.tryControls{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0 24px}
+.tryControls label{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.tryControls span{float:right}
+.tryControls input{display:block;width:100%;margin-top:8px;accent-color:#111}
+.tryModal>small{display:block;color:#666;line-height:1.5}
+@media(max-width:800px){.tryModal .tryPreview{height:420px}.tryControls{grid-template-columns:1fr}}
