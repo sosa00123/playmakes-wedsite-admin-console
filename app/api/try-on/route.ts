@@ -1,7 +1,7 @@
 const allowedProducts = {
-  romper: { name: "Aqua Zip Romper", image: "/aqua-zip-romper.png" },
-  royal: { name: "Royal Flare Set", image: "/royal-flare-set.png" },
-  camoProduct: { name: "Play Count Camo Hoodie", image: "/camo-play-count-hoodie.png" },
+  romper: { name: "Aqua Zip Romper" },
+  royal: { name: "Royal Flare Set" },
+  camoProduct: { name: "Play Count Camo Hoodie" },
 } as const;
 
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
@@ -11,21 +11,20 @@ export async function POST(request: Request) {
   try {
     const incoming = await request.formData();
     const photo = incoming.get("photo");
+    const garment = incoming.get("garment");
     const productId = incoming.get("productId");
     const consent = incoming.get("consent");
     if (consent !== "true") return Response.json({ error: "Consent is required." }, { status: 400 });
     if (!(photo instanceof File) || !ALLOWED_IMAGE_TYPES.has(photo.type) || photo.size > MAX_PHOTO_BYTES) return Response.json({ error: "Choose a JPG, PNG, or WebP photo under 10 MB." }, { status: 400 });
+    if (!(garment instanceof File) || !ALLOWED_IMAGE_TYPES.has(garment.type) || garment.size > 5 * 1024 * 1024) return Response.json({ error: "The selected outfit reference is unavailable." }, { status: 400 });
     if (typeof productId !== "string" || !(productId in allowedProducts)) return Response.json({ error: "Choose a valid PlayMakers outfit." }, { status: 400 });
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) return Response.json({ error: "The fitting room is temporarily unavailable." }, { status: 503 });
     const product = allowedProducts[productId as keyof typeof allowedProducts];
-    const garmentResponse = await fetch(new URL(product.image, request.url));
-    if (!garmentResponse.ok) throw new Error("Garment reference unavailable");
-    const garment = new File([await garmentResponse.blob()], `${productId}.png`, { type: "image/png" });
     const openaiForm = new FormData();
     openaiForm.append("model", "gpt-image-2");
     openaiForm.append("image[]", photo, "visitor-photo");
-    openaiForm.append("image[]", garment, garment.name);
+    openaiForm.append("image[]", garment, `${productId}-reference.png`);
     openaiForm.append("size", "1024x1536");
     openaiForm.append("quality", "medium");
     openaiForm.append("output_format", "webp");
