@@ -13,6 +13,10 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(0);
   const [photo, setPhoto] = useState<string | null>(null);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [generatedPhoto, setGeneratedPhoto] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const [fit, setFit] = useState(100);
   const [sizeChart, setSizeChart] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
@@ -63,7 +67,7 @@ export default function Home() {
     }
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
-    reader.onload = () => setPhoto(String(reader.result));
+    reader.onload = () => { setPhoto(String(reader.result)); setPhotoFile(file); setGeneratedPhoto(null); };
     reader.readAsDataURL(file);
   }
 
@@ -72,7 +76,28 @@ export default function Home() {
     setTryOnStarted(false);
     setTryOnMessage("");
     setPhoto(null);
+    setPhotoFile(null);
+    setGeneratedPhoto(null);
+    setConsent(false);
     window.setTimeout(() => document.getElementById("try-on")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  }
+
+  async function generateTryOn() {
+    if (selectedProduct === null || !photoFile || !consent || generating) return;
+    setGenerating(true);
+    setTryOnMessage("");
+    const body = new FormData();
+    body.append("photo", photoFile);
+    body.append("productId", products[selectedProduct].cls);
+    body.append("consent", "true");
+    try {
+      const response = await fetch("/api/try-on", { method: "POST", body });
+      const result = await response.json() as { image?: string; error?: string };
+      if (!response.ok || !result.image) throw new Error(result.error || "Try-on failed.");
+      setGeneratedPhoto(result.image);
+    } catch (error) {
+      setTryOnMessage(error instanceof Error ? error.message : "Try-on failed. Please try again.");
+    } finally { setGenerating(false); }
   }
 
   function launchTryOn() {
@@ -151,20 +176,21 @@ export default function Home() {
           <button className="launchTryOn" type="button" onClick={launchTryOn}>See Yourself in PlayMakers <span>↗</span></button>
           {selectedProduct !== null && <p className="selectedProductLabel">Selected: <strong>{products[selectedProduct].name}</strong></p>}
           {tryOnMessage && <p className="tryOnMessage" role="alert">{tryOnMessage}</p>}
-          <div className="privacy"><span>◉</span><div><strong>Your photo stays yours.</strong><small>Everything happens in your browser. Nothing is uploaded or saved.</small></div></div>
+          <div className="privacy"><span>◉</span><div><strong>Your photo is used only for this try-on.</strong><small>With your consent, it is sent securely to OpenAI for generation and is not saved by PlayMakers.</small></div></div>
         </div>
         <div className="fittingRoom">
           <div className={`photoStage ${photo ? "hasPhoto" : ""}`}>
-            {photo && selectedProduct !== null ? <><img src={photo} alt={`Your uploaded preview wearing ${products[selectedProduct].name}`}/><div className={`wearable wearable-product preview-${products[selectedProduct].cls}`} style={{"--fit": fit / 100} as React.CSSProperties}><span>{products[selectedProduct].name}</span></div></> : tryOnStarted && selectedProduct !== null ? <label className="uploadPrompt">
+            {photo && selectedProduct !== null ? <><img src={generatedPhoto || photo} alt={generatedPhoto ? `AI try-on wearing ${products[selectedProduct].name}` : "Your uploaded photo"}/>{generating && <div className="generatingOverlay" role="status"><strong>CREATING YOUR LOOK</strong><small>This can take up to a minute.</small></div>}</> : tryOnStarted && selectedProduct !== null ? <label className="uploadPrompt">
               <span className="uploadIcon">＋</span><strong>ADD YOUR PHOTO</strong><small>Best with a full-body, front-facing photo</small><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => loadPhoto(e.target.files?.[0])}/>
             </label> : <div className="tryOnStandby"><span>01</span><strong>{selectedProduct === null ? "SELECT A PRODUCT" : "READY TO TRY IT ON"}</strong><small>{selectedProduct === null ? "Choose an item from the latest drop first." : `Click “See Yourself in PlayMakers” to continue with ${products[selectedProduct].name}.`}</small></div>}
-            {photo && <button className="changePhoto" onClick={() => setPhoto(null)}>Change photo</button>}
+            {photo && <button className="changePhoto" onClick={() => { setPhoto(null); setPhotoFile(null); setGeneratedPhoto(null); setConsent(false); }}>Change photo</button>}
           </div>
           <div className="fitControls">
             <button className="sizeChartTrigger" type="button" onClick={() => setSizeChart(true)} aria-haspopup="dialog">US size chart <span>↗</span></button>
             <div className="selectedPreviewProduct">{selectedProduct !== null ? <><span>Selected product</span><img src={products[selectedProduct].img} alt=""/><strong>{products[selectedProduct].name}</strong><small>{products[selectedProduct].color}</small></> : <><span>Selected product</span><strong>None selected</strong><small>Choose an item above to begin.</small></>}</div>
             <label className="fitSlider">Adjust preview size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
-            <p className="previewNote">Style preview only. Color and placement may vary from the final fit.</p>
+            {photo && <><label className="consentCheck"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)}/><span>I consent to sending this photo to OpenAI to create one virtual try-on. I confirm I have the right to use this photo.</span></label><button className="generateTryOn" type="button" disabled={!consent || generating} onClick={generateTryOn}>{generating ? "Creating…" : generatedPhoto ? "Create again" : "Generate AI try-on"}</button></>}
+            <p className="previewNote">AI style visualization only—not a guarantee of size or fit. Your upload is processed in memory and not permanently stored by PlayMakers.</p>
           </div>
         </div>
       </section>
