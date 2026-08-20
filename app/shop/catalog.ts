@@ -16,6 +16,7 @@ const duffelDescription = "A premium women's signature duffel in matte black wit
 const legacyCollectionDescription = "A premium men's hooded varsity tracksuit from the PlayMakers Legacy Collection, finished with signature P patches, crown graphics, contrast trim, and Make Every Play Count details.";
 const xsOsCollectionDescription = "A premium men's black zip-up tracksuit from the PlayMakers X's & O's Collection, covered in hand-drawn playbook graphics with signature crown, P, and PlayMakers details.";
 const goatDnaCollectionDescription = "A premium men's performance collection pairing a black-and-gold GOAT DNA hoodie and joggers with a fitted long-sleeve training top, shorts, and compression leggings.";
+const yogaMatDescription = "The PlayMakers Workout Max Yoga Mat is a 72 × 24-inch, 6 mm premium TPE mat with a non-slip textured surface, dual-layer cushioning, red-edge detailing, and an included carry strap.";
 
 export const catalog: Product[] = [
   { slug:"aqua-zip-romper", name:"PlayMakers Zip Romper", category:"women", price:"$88", color:"Black", colorOptions:["Black","Pink","White"], colorGuideImage:"/romper-color-guide-new.webp", colorImages:{"Black":"/romper-black-model.webp","Pink":"/romper-pink-model.webp","White":"/romper-white-model.webp"}, image:"/romper-black-model.webp", art:"aqua", isNew:true, description:"A sculpted rib-knit romper with a flattering zip front, short sleeves, and signature PlayMakers graphics." },
@@ -51,6 +52,7 @@ export const catalog: Product[] = [
   { slug:"black-gold-court-short", name:"Black / Gold Court Short", category:"shorts", price:"$64", color:"Black + Gold", art:"shortGold", isNew:true },
   { slug:"aqua-motion-short", name:"Aqua Motion Short", category:"shorts", price:"$58", color:"Playmaker Aqua", art:"shortAqua" },
   { slug:"womens-signature-duffel", name:"PlayMakers Women's Signature Duffel", category:"accessories", price:"Price coming soon", color:"Matte Black / Blush Pink", image:"/womens-signature-duffel.png", description:duffelDescription },
+  { slug:"workout-max-yoga-mat", name:"PlayMakers Workout Max Yoga Mat", category:"accessories", price:"Price coming soon", color:"Black / Red", colorOptions:["Black / Red","Black / Grey","Black / Green","Black / Pink","Black / Gold"], colorGuideImage:"/workout-max-yoga-mat.png", colorImages:{"Black / Red":"/workout-max-yoga-mat.png","Black / Grey":"/workout-max-yoga-mat.png","Black / Green":"/workout-max-yoga-mat.png","Black / Pink":"/workout-max-yoga-mat.png","Black / Gold":"/workout-max-yoga-mat.png"}, image:"/workout-max-yoga-mat.png", description:yogaMatDescription, isNew:true },
   { slug:"pm-crown-cap", name:"PM Crown Cap", category:"accessories", price:"$36", color:"Black", art:"cap" },
   { slug:"playbook-tote", name:"Playbook Tote", category:"accessories", price:"$42", color:"Natural Canvas", art:"tote" },
 ];
