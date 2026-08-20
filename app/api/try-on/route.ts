@@ -54,6 +54,10 @@ export async function POST(request: Request) {
     ]);
     if ((monthly.results[0] as { count?: number } | undefined)?.count >= monthlyLimit) return Response.json({ error: "The monthly virtual try-on limit has been reached. Please check back next month." }, { status: 429 });
     if ((hourly.results[0] as { count?: number } | undefined)?.count >= hourlyLimit) return Response.json({ error: "You've reached the hourly try-on limit. Please try again later." }, { status: 429 });
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO tryon_usage (scope, period, count, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(scope, period) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at").bind("global", month, now.toISOString()),
+      env.DB.prepare("INSERT INTO tryon_usage (scope, period, count, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(scope, period) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at").bind(ipScope, hour, now.toISOString()),
+    ]);
 
     const color = typeof selectedColor === "string" ? selectedColor : product.color;
     const gallery = product.colorGalleries?.[color] ?? product.gallery;
@@ -77,10 +81,6 @@ export async function POST(request: Request) {
     const result = await upstream.json() as { data?: Array<{ b64_json?: string }>; error?: { message?: string } };
     if (!upstream.ok || !result.data?.[0]?.b64_json) return Response.json({ error: publicOpenAIError(result.error?.message) }, { status: 502 });
 
-    await env.DB.batch([
-      env.DB.prepare("INSERT INTO tryon_usage (scope, period, count, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(scope, period) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at").bind("global", month, now.toISOString()),
-      env.DB.prepare("INSERT INTO tryon_usage (scope, period, count, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(scope, period) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at").bind(ipScope, hour, now.toISOString()),
-    ]);
     return Response.json({ image: `data:image/webp;base64,${result.data[0].b64_json}` }, { headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   } catch (error) {
     console.error("Try-on failed", error instanceof Error ? error.message : "unknown");
