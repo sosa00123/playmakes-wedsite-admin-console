@@ -32,8 +32,18 @@ export async function POST(request: Request) {
     const response = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: openaiForm });
     const result = await response.json() as { data?: Array<{ b64_json?: string }>; error?: { message?: string } };
     if (!response.ok || !result.data?.[0]?.b64_json) {
-      console.error("OpenAI image edit failed", response.status, result.error?.message);
-      return Response.json({ error: "We couldn't create this try-on. Please try another clear photo." }, { status: 502 });
+      const upstreamMessage = result.error?.message || "";
+      console.error("OpenAI image edit failed", response.status, upstreamMessage);
+      const error = /verif/i.test(upstreamMessage)
+        ? "Image generation needs OpenAI organization verification before it can run."
+        : /billing|quota|credit|spend/i.test(upstreamMessage)
+          ? "Image generation is unavailable because the OpenAI project needs billing or usage capacity."
+          : /model|access|permission/i.test(upstreamMessage)
+            ? "The OpenAI project does not currently have access to the image-generation model."
+            : /image|format|size|dimension/i.test(upstreamMessage)
+              ? "OpenAI could not process this photo or outfit reference. Please try another clear photo."
+              : "We couldn't create this try-on right now. Please try again shortly.";
+      return Response.json({ error }, { status: 502 });
     }
     return Response.json({ image: `data:image/webp;base64,${result.data[0].b64_json}` }, { headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   } catch (error) {
