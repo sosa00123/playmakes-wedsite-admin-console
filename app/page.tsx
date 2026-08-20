@@ -91,9 +91,9 @@ export default function Home() {
     body.append("productId", products[selectedProduct].cls);
     body.append("consent", "true");
     try {
-      const garmentResponse = await fetch(products[selectedProduct].img);
+      const garmentResponse = await fetch(`/tryon-${products[selectedProduct].cls}.webp`);
       if (!garmentResponse.ok) throw new Error("The selected outfit reference is unavailable.");
-      body.append("garment", await garmentResponse.blob(), `${products[selectedProduct].cls}.png`);
+      body.append("garment", await garmentResponse.blob(), `${products[selectedProduct].cls}.webp`);
       const response = await fetch("/api/try-on", { method: "POST", body });
       const result = await response.json() as { image?: string; error?: string };
       if (!response.ok || !result.image) throw new Error(result.error || "Try-on failed.");
