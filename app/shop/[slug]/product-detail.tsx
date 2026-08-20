@@ -14,6 +14,20 @@ const gallery = [
   ["On model", "full"], ["Product view", "product"], ["Graphic detail", "graphic"],
 ] as const;
 
+async function preparePhoto(file: File) {
+  const bitmap = await createImageBitmap(file);
+  const maxSide = 1100;
+  const ratio = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+  canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", .76));
+  if (!blob || blob.size > 900_000) throw new Error("Please choose a smaller photo.");
+  return new File([blob], "try-on-photo.webp", { type: "image/webp" });
+}
+
 export default function ProductDetail({ product }: { product: Product }) {
   const [view,setView] = useState<(typeof gallery)[number][1]>("full");
   const [size,setSize] = useState("");
@@ -22,10 +36,11 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [selectedColor,setSelectedColor] = useState(product.color);
   const [tryOpen,setTryOpen] = useState(false);
   const [photo,setPhoto] = useState<string | null>(null);
-  const [tryScale,setTryScale] = useState(100);
-  const [tryX,setTryX] = useState(0);
-  const [tryY,setTryY] = useState(0);
-  const [tryRotate,setTryRotate] = useState(0);
+  const [photoFile,setPhotoFile] = useState<File | null>(null);
+  const [tryResult,setTryResult] = useState<string | null>(null);
+  const [tryConsent,setTryConsent] = useState(false);
+  const [tryLoading,setTryLoading] = useState(false);
+  const [tryError,setTryError] = useState("");
   const [notice,setNotice] = useState("");
   const selectedGallery = product.colorGalleries?.[selectedColor] ?? product.gallery;
   const image = product.colorImages?.[selectedColor] ?? (selectedGallery ? (view === "full" ? selectedGallery[0] : selectedGallery[1]) : product.image);
@@ -38,6 +53,40 @@ export default function ProductDetail({ product }: { product: Product }) {
     if (requiresSize && !size) { setNotice("Please select a U.S. size first."); return; }
     const selection = requiresSize ? `${selectedColor}, size ${size}` : selectedColor;
     setNotice(action === "cart" ? `${product.name} in ${selection} was added to your bag.` : product.price === "Price coming soon" ? "Checkout will be available when pricing is added." : `${product.name} in ${selection} is ready for checkout.`);
+  }
+
+  async function chooseTryOnPhoto(file?: File) {
+    if (!file) return;
+    setTryError("");
+    setTryResult(null);
+    try {
+      const prepared = await preparePhoto(file);
+      setPhotoFile(prepared);
+      setPhoto(URL.createObjectURL(prepared));
+    } catch (error) {
+      setTryError(error instanceof Error ? error.message : "Please choose another photo.");
+    }
+  }
+
+  async function generateTryOn() {
+    if (!photoFile || !tryConsent || tryLoading) return;
+    setTryLoading(true);
+    setTryError("");
+    const body = new FormData();
+    body.append("photo", photoFile);
+    body.append("productSlug", product.slug);
+    body.append("selectedColor", selectedColor);
+    body.append("consent", "true");
+    try {
+      const response = await fetch("/api/try-on", { method: "POST", body });
+      const result = await response.json() as { image?: string; error?: string };
+      if (!response.ok || !result.image) throw new Error(result.error || "Try-on failed.");
+      setTryResult(result.image);
+    } catch (error) {
+      setTryError(error instanceof Error ? error.message : "Try-on failed. Please try again.");
+    } finally {
+      setTryLoading(false);
+    }
   }
 
   return <main className="detailPage">
@@ -67,6 +116,6 @@ export default function ProductDetail({ product }: { product: Product }) {
 
     {colorOpen && product.colorOptions && product.colorGuideImage && <div className="modalBackdrop" role="presentation" onClick={()=>setColorOpen(false)}><section className="detailModal colorModal" role="dialog" aria-modal="true" aria-labelledby="color-picker-title" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setColorOpen(false)} aria-label="Close color chooser">×</button><p className="detailEyebrow">PLAYMAKERS / {product.category === "tracksuits" ? "MEN'S TRACKSUITS" : product.slug === "aqua-zip-romper" ? "WOMEN'S ROMPERS" : "WOMEN'S COLLECTION"}</p><h2 id="color-picker-title">Choose your color</h2><img className="colorGuideImage" src={product.colorGuideImage} alt={`${product.name} available color options`}/><div className="colorOptionGrid">{product.colorOptions.map(color=><button key={color} type="button" aria-pressed={selectedColor===color} onClick={()=>{setSelectedColor(color);setColorOpen(false);setNotice("")}}>{color}</button>)}</div></section></div>}
 
-    {tryOpen && <div className="modalBackdrop" role="presentation" onClick={()=>setTryOpen(false)}><section className="detailModal tryModal" role="dialog" aria-modal="true" aria-label="See Yourself in PlayMakers" onClick={e=>e.stopPropagation()}><button className="modalClose" onClick={()=>setTryOpen(false)}>×</button><h2>See Yourself in PlayMakers</h2><p>Your selected product: <b>{product.name}</b></p>{photo ? <><div className="tryPreview"><img className="tryPerson" src={photo} alt="Your uploaded photo"/>{image && <div className={`tryGarment ${product.category === "hoodies" ? "tryGarmentHoodie" : ""}`} style={{"--try-scale":tryScale/100,"--try-x":`${tryX}%`,"--try-y":`${tryY}%`,"--try-rotate":`${tryRotate}deg`} as React.CSSProperties}><img src={image} alt=""/></div>}<button className="tryChange" type="button" onClick={()=>setPhoto(null)}>Change photo</button></div><div className="tryControls"><label>Size <span>{tryScale}%</span><input type="range" min="55" max="145" value={tryScale} onChange={e=>setTryScale(Number(e.target.value))}/></label><label>Left / right <span>{tryX}</span><input type="range" min="-40" max="40" value={tryX} onChange={e=>setTryX(Number(e.target.value))}/></label><label>Up / down <span>{tryY}</span><input type="range" min="-40" max="40" value={tryY} onChange={e=>setTryY(Number(e.target.value))}/></label><label>Rotate <span>{tryRotate}°</span><input type="range" min="-25" max="25" value={tryRotate} onChange={e=>setTryRotate(Number(e.target.value))}/></label></div></> : <label className="uploadBox">Upload a clear, front-facing photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f){setPhoto(URL.createObjectURL(f));setTryScale(100);setTryX(0);setTryY(0);setTryRotate(0)}}}/></label>}<small>Your photo stays in this browser and is never uploaded. Adjust the controls to match your pose.</small></section></div>}
+    {tryOpen && <div className="modalBackdrop" role="presentation" onClick={()=>{if(!tryLoading)setTryOpen(false)}}><section className="detailModal tryModal" role="dialog" aria-modal="true" aria-label="See Yourself in PlayMakers" onClick={e=>e.stopPropagation()}><button className="modalClose" disabled={tryLoading} onClick={()=>setTryOpen(false)}>×</button><h2>See Yourself in PlayMakers</h2><p>Your selected product: <b>{product.name}</b> · {selectedColor}</p>{photo ? <><div className="tryPreview"><img className="tryPerson" src={tryResult || photo} alt={tryResult ? `AI try-on wearing ${product.name}` : "Your uploaded photo"}/>{tryLoading && <div className="tryLoading" role="status"><strong>CREATING YOUR LOOK</strong><span>This usually takes under a minute.</span></div>}<button className="tryChange" type="button" disabled={tryLoading} onClick={()=>{setPhoto(null);setPhotoFile(null);setTryResult(null);setTryConsent(false);setTryError("")}}>Change photo</button></div><label className="tryConsent"><input type="checkbox" checked={tryConsent} disabled={tryLoading} onChange={e=>setTryConsent(e.target.checked)}/><span>I consent to securely sending this photo to OpenAI for one virtual try-on. I confirm I have the right to use it. PlayMakers does not store the photo.</span></label><button className="tryGenerate" type="button" disabled={!tryConsent||tryLoading} onClick={generateTryOn}>{tryLoading ? "Creating…" : tryResult ? "Create again" : "Generate AI try-on"}</button></> : <label className="uploadBox">Upload a clear, front-facing photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>void chooseTryOnPhoto(e.target.files?.[0])}/></label>}{tryError && <p className="tryError" role="alert">{tryError}</p>}<small>Your photo is processed only for this request and is not stored by PlayMakers. AI previews may vary and are not a guarantee of fit.</small></section></div>}
   </main>;
 }

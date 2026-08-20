@@ -1,13 +1,14 @@
-.tryModal .tryPreview{position:relative;display:block;height:440px;margin:20px 0;overflow:hidden;background:#111}
+.tryModal{width:min(680px,100%)}
+.tryModal .tryPreview{position:relative;display:block;height:460px;margin:20px 0;overflow:hidden;background:#111}
 .tryModal .tryPerson{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
-.tryGarment{--try-scale:1;--try-x:0%;--try-y:0%;--try-rotate:0deg;position:absolute;z-index:2;left:50%;top:48%;width:48%;height:48%;overflow:hidden;transform:translate(calc(-50% + var(--try-x)),calc(-50% + var(--try-y))) rotate(var(--try-rotate)) scale(var(--try-scale));transform-origin:center;mix-blend-mode:screen;filter:drop-shadow(0 10px 8px #0005);pointer-events:none}
-.tryModal .tryGarment img{width:100%;height:100%;object-fit:contain;background:transparent}
-.tryGarmentHoodie{width:54%;height:46%;top:43%}
-.tryModal .tryGarmentHoodie img{width:200%;max-width:none;object-fit:contain;object-position:left center}
 .tryChange{position:absolute;z-index:3;top:12px;right:12px;border:0;padding:10px 12px;background:#fff;text-transform:uppercase;font-size:9px;font-weight:900}
-.tryControls{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0 24px}
-.tryControls label{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.tryControls span{float:right}
-.tryControls input{display:block;width:100%;margin-top:8px;accent-color:#111}
+.tryLoading{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:8px;padding:30px;text-align:center;background:#111d;color:#fff}
+.tryLoading strong{font-size:12px;letter-spacing:1.6px}
+.tryLoading span{font-size:11px;color:#ccc}
+.tryConsent{display:flex;gap:10px;margin:18px 0;color:#333;font-size:11px;line-height:1.5}
+.tryConsent input{flex:0 0 auto;margin-top:3px;accent-color:#111}
+.tryGenerate{width:100%;min-height:52px;margin-bottom:18px;border:0;background:#d9ff43;color:#111;text-transform:uppercase;font-size:10px;font-weight:900;letter-spacing:1.1px}
+.tryGenerate:disabled{cursor:not-allowed;opacity:.45}
+.tryError{margin:12px 0;padding:12px 14px;border-left:3px solid #bd2929;background:#f3d9d5;color:#6e1717;font-size:12px;font-weight:800;line-height:1.45}
 .tryModal>small{display:block;color:#666;line-height:1.5}
-@media(max-width:800px){.tryModal .tryPreview{height:420px}.tryControls{grid-template-columns:1fr}}
+@media(max-width:800px){.tryModal .tryPreview{height:420px}.tryModal{padding:26px 18px}.tryConsent{font-size:10px}}
