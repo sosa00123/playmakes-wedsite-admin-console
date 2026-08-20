@@ -4,6 +4,7 @@ import { useState } from "react";
 import { catalog, categories } from "./catalog";
 import "./shop.css";
 import "./shop-mobile.css";
+import "./catalog-crop.css";
 
 export default function ShopPage() {
   const [category, setCategory] = useState<(typeof categories)[number][0]>("new");

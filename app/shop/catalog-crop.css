@@ -1,0 +1,12 @@
+.catalogVisual > img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .catalogVisual > img {
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+}
