@@ -22,6 +22,8 @@ export default function Home() {
   const [tryOnStarted, setTryOnStarted] = useState(false);
   const [tryOnMessage, setTryOnMessage] = useState("");
   const [showSplash, setShowSplash] = useState(true);
+  const [signupState, setSignupState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [signupMessage, setSignupMessage] = useState("");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,6 +88,29 @@ export default function Home() {
     setTryOnMessage("");
     setTryOnStarted(true);
     window.setTimeout(() => document.querySelector(".photoStage")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
+  }
+
+  async function submitSignup(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSignupState("submitting");
+    setSignupMessage("");
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data.entries())),
+      });
+      const result = await response.json() as { success?: boolean; duplicate?: boolean; error?: string };
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to join right now.");
+      setSignupState("success");
+      setSignupMessage(result.duplicate ? "You're already on the roster." : "You're on the roster. Watch your inbox for the next play.");
+      form.reset();
+    } catch (error) {
+      setSignupState("error");
+      setSignupMessage(error instanceof Error ? error.message : "Unable to join right now.");
+    }
   }
 
   return (
@@ -178,7 +203,7 @@ export default function Home() {
         <div><p className="eyebrow">MAKE EVERY PLAY COUNT</p><h2>Good players react.<br/><em>Playmakers decide.</em></h2><p>Every Playmakers piece is built around a simple idea: what you wear should keep up with where you're going. We obsess over weight, drape, and durability so you can focus on the next move.</p><a className="cta dark" href="#shop">Read our story <span>↗</span></a></div>
       </section>
 
-      <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={(e) => e.preventDefault()}><label className="srOnly" htmlFor="email">Email address</label><input id="email" type="email" placeholder="EMAIL ADDRESS" required/><button>Join the team →</button></form></section>
+      <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={submitSignup}><label className="srOnly" htmlFor="signup-name">Name (optional)</label><input id="signup-name" name="name" type="text" autoComplete="name" maxLength={100} placeholder="NAME (OPTIONAL)"/><label className="srOnly" htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="EMAIL ADDRESS" required/><label className="srOnly" htmlFor="signup-phone">Phone (optional)</label><input id="signup-phone" name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="PHONE (OPTIONAL)"/><div className="signupHoneypot" aria-hidden="true"><label htmlFor="signup-company">Company</label><input id="signup-company" name="company" type="text" tabIndex={-1} autoComplete="off"/></div><button disabled={signupState === "submitting"}>{signupState === "submitting" ? "Joining…" : "Join the team →"}</button></form>{signupMessage && <p className={`signupMessage ${signupState}`} role="status" aria-live="polite">{signupMessage}</p>}</section>
       <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="https://www.instagram.com/wearplaymakers/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@wearplaymakers4?_r=1&_t=ZT-993gvWlPI9m" target="_blank" rel="noreferrer">TikTok</a><a href="mailto:wearplaymakers@gmail.com">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
       {sizeChart && <div className="sizeChartBackdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setSizeChart(false); }}>
         <section className="sizeChartDialog" role="dialog" aria-modal="true" aria-labelledby="size-chart-title">
