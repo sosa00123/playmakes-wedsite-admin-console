@@ -179,7 +179,7 @@ export default function Home() {
       </section>
 
       <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={(e) => e.preventDefault()}><label className="srOnly" htmlFor="email">Email address</label><input id="email" type="email" placeholder="EMAIL ADDRESS" required/><button>Join the team →</button></form></section>
-      <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="https://www.instagram.com/wearplaymakers/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@wearplaymakers4?_r=1&_t=ZT-993gvWlPI9m" target="_blank" rel="noreferrer">TikTok</a><a href="#shop">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
+      <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="https://www.instagram.com/wearplaymakers/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@wearplaymakers4?_r=1&_t=ZT-993gvWlPI9m" target="_blank" rel="noreferrer">TikTok</a><a href="mailto:wearplaymakers@gmail.com">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
       {sizeChart && <div className="sizeChartBackdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setSizeChart(false); }}>
         <section className="sizeChartDialog" role="dialog" aria-modal="true" aria-labelledby="size-chart-title">
           <div className="sizeChartHeader"><div><p>PLAYMAKERS FIT GUIDE</p><h2 id="size-chart-title">US size chart</h2></div><button type="button" onClick={() => setSizeChart(false)} aria-label="Close size chart">Close ×</button></div>
