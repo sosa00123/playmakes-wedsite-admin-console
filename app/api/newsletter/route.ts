@@ -7,7 +7,9 @@ const SUBSCRIBERS_SCHEMA = `CREATE TABLE IF NOT EXISTS newsletter_subscribers (
   phone TEXT,
   subscribed_at TEXT NOT NULL,
   notification_status TEXT NOT NULL DEFAULT 'pending',
-  notification_error TEXT
+  notification_error TEXT,
+  confirmation_status TEXT NOT NULL DEFAULT 'pending',
+  confirmation_error TEXT
 )`;
 const EMAIL_INDEX = `CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_subscribers_email ON newsletter_subscribers(email)`;
 const RATE_LIMIT_SCHEMA = `CREATE TABLE IF NOT EXISTS newsletter_rate_limits (
@@ -31,6 +33,20 @@ function cleanOptional(value: unknown, max: number) {
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[character] || character);
+}
+
+async function sendEmail(apiKey: string, idempotencyKey: string, payload: Record<string, unknown>) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new Error(`Resend returned ${response.status}: ${(await response.text()).slice(0, 300)}`);
+}
+
+function confirmationEmail(name: string | null) {
+  const greeting = name ? `WELCOME, ${escapeHtml(name.toUpperCase())}.` : "WELCOME TO THE TEAM.";
+  return `<!doctype html><html><body style="margin:0;background:#f2efe7;color:#151515;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2efe7"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border:1px solid #d8d4ca"><tr><td style="background:#114dff;color:#ffffff;padding:28px 32px;font-size:24px;font-weight:900;letter-spacing:-1px">PLAY<span style="color:#d9ff43">MAKERS.</span></td></tr><tr><td style="padding:48px 32px"><p style="margin:0 0 12px;color:#114dff;font-size:11px;font-weight:800;letter-spacing:2px">GET ON THE ROSTER</p><h1 style="margin:0 0 22px;font-size:42px;line-height:1;letter-spacing:-2px">${greeting}</h1><p style="margin:0 0 18px;font-size:16px;line-height:1.6">You're officially on the Playmakers roster. You'll be first in line for new drops, early access, and the moves we're making next.</p><p style="margin:0;font-size:16px;line-height:1.6">Keep creating momentum. Make every play count.</p></td></tr><tr><td style="background:#151515;color:#ffffff;padding:24px 32px;font-size:11px;letter-spacing:1.5px">PLAYMAKERS / MAKE EVERY PLAY COUNT</td></tr></table></td></tr></table></body></html>`;
 }
 
 export async function POST(request: Request) {
@@ -57,7 +73,7 @@ export async function POST(request: Request) {
     const existing = await env.DB.prepare("SELECT id FROM newsletter_subscribers WHERE email = ?").bind(email).first<{ id: string }>();
     if (existing) return Response.json({ success: true, duplicate: true });
     const subscriberId = crypto.randomUUID();
-    const saved = await env.DB.prepare("INSERT OR IGNORE INTO newsletter_subscribers (id, email, name, phone, subscribed_at, notification_status) VALUES (?, ?, ?, ?, ?, 'pending')").bind(subscriberId, email, name, phone, now.toISOString()).run();
+    const saved = await env.DB.prepare("INSERT OR IGNORE INTO newsletter_subscribers (id, email, name, phone, subscribed_at, notification_status, confirmation_status) VALUES (?, ?, ?, ?, ?, 'pending', 'pending')").bind(subscriberId, email, name, phone, now.toISOString()).run();
     if (!saved.meta.changes) return Response.json({ success: true, duplicate: true });
 
     const apiKey = process.env.RESEND_API_KEY;
@@ -65,29 +81,34 @@ export async function POST(request: Request) {
     const to = process.env.RESEND_TO_EMAIL;
     if (!apiKey || !from || !to) {
       const message = "Resend environment variables are incomplete";
-      await env.DB.prepare("UPDATE newsletter_subscribers SET notification_status = 'failed', notification_error = ? WHERE id = ?").bind(message, subscriberId).run();
+      await env.DB.prepare("UPDATE newsletter_subscribers SET notification_status = 'failed', notification_error = ?, confirmation_status = 'failed', confirmation_error = ? WHERE id = ?").bind(message, message, subscriberId).run();
       console.error("Newsletter notification failed", message);
       return Response.json({ success: true, saved: true });
     }
 
     try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "Idempotency-Key": `playmakers-signup-${subscriberId}` },
-        body: JSON.stringify({
-          from,
-          to: [to],
-          reply_to: email,
-          subject: "New Playmakers Team Signup",
-          html: `<h1>New Playmakers Team Signup</h1><p><strong>Date/time:</strong> ${escapeHtml(now.toISOString())}</p><p><strong>Subscriber email:</strong> ${escapeHtml(email)}</p>${name ? `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` : ""}${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ""}`,
-        }),
+      await sendEmail(apiKey, `playmakers-signup-${subscriberId}`, {
+        from, to: [to], reply_to: email, subject: "New Playmakers Team Signup",
+        html: `<h1>New Playmakers Team Signup</h1><p><strong>Date/time:</strong> ${escapeHtml(now.toISOString())}</p><p><strong>Subscriber email:</strong> ${escapeHtml(email)}</p>${name ? `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` : ""}${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ""}`,
       });
-      if (!response.ok) throw new Error(`Resend returned ${response.status}: ${(await response.text()).slice(0, 300)}`);
       await env.DB.prepare("UPDATE newsletter_subscribers SET notification_status = 'sent', notification_error = NULL WHERE id = ?").bind(subscriberId).run();
     } catch (error) {
       const message = error instanceof Error ? error.message.slice(0, 500) : "Unknown Resend error";
       await env.DB.prepare("UPDATE newsletter_subscribers SET notification_status = 'failed', notification_error = ? WHERE id = ?").bind(message, subscriberId).run();
       console.error("Newsletter notification failed", message);
+    }
+
+    try {
+      await sendEmail(apiKey, `playmakers-confirmation-${subscriberId}`, {
+        from, to: [email], reply_to: to, subject: "Welcome to the Playmakers Team",
+        html: confirmationEmail(name),
+        text: `${name ? `Welcome, ${name}.` : "Welcome to the team."}\n\nYou're officially on the Playmakers roster. You'll be first in line for new drops, early access, and what we're making next.\n\nMake every play count.\n\nPlaymakers`,
+      });
+      await env.DB.prepare("UPDATE newsletter_subscribers SET confirmation_status = 'sent', confirmation_error = NULL WHERE id = ?").bind(subscriberId).run();
+    } catch (error) {
+      const message = error instanceof Error ? error.message.slice(0, 500) : "Unknown Resend error";
+      await env.DB.prepare("UPDATE newsletter_subscribers SET confirmation_status = 'failed', confirmation_error = ? WHERE id = ?").bind(message, subscriberId).run();
+      console.error("Subscriber confirmation failed", message);
     }
     return Response.json({ success: true, saved: true });
   } catch (error) {

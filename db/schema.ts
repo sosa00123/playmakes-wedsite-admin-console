@@ -15,6 +15,8 @@ export const newsletterSubscribers = sqliteTable("newsletter_subscribers", {
   subscribedAt: text("subscribed_at").notNull(),
   notificationStatus: text("notification_status").notNull().default("pending"),
   notificationError: text("notification_error"),
+  confirmationStatus: text("confirmation_status").notNull().default("pending"),
+  confirmationError: text("confirmation_error"),
 }, (table) => [uniqueIndex("idx_newsletter_subscribers_email").on(table.email)]);
 
 export const newsletterRateLimits = sqliteTable("newsletter_rate_limits", {
