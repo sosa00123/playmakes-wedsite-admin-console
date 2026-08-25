@@ -25,3 +25,22 @@ export const newsletterRateLimits = sqliteTable("newsletter_rate_limits", {
   count: integer("count").notNull().default(0),
   updatedAt: text("updated_at").notNull(),
 }, (table) => [primaryKey({ columns: [table.scope, table.period] })]);
+
+export const newsletterBroadcasts = sqliteTable("newsletter_broadcasts", {
+  id: text("id").primaryKey(),
+  adminEmail: text("admin_email").notNull(),
+  subject: text("subject").notNull(),
+  message: text("message").notNull(),
+  recipientCount: integer("recipient_count").notNull().default(0),
+  sentCount: integer("sent_count").notNull().default(0),
+  failedCount: integer("failed_count").notNull().default(0),
+  status: text("status").notNull().default("sending"),
+  createdAt: text("created_at").notNull(),
+  completedAt: text("completed_at"),
+  error: text("error"),
+});
+
+export const newsletterUnsubscribes = sqliteTable("newsletter_unsubscribes", {
+  subscriberId: text("subscriber_id").primaryKey(),
+  unsubscribedAt: text("unsubscribed_at").notNull(),
+});

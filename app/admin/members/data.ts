@@ -44,14 +44,16 @@ export async function getDashboard(filters: MemberFilters) {
     env.DB.prepare(`SELECT COUNT(*) AS total,
       SUM(CASE WHEN subscribed_at >= datetime('now', '-7 days') THEN 1 ELSE 0 END) AS last7,
       SUM(CASE WHEN subscribed_at >= datetime('now', '-30 days') THEN 1 ELSE 0 END) AS last30,
-      MAX(subscribed_at) AS latest FROM newsletter_subscribers`).first<{ total: number; last7: number; last30: number; latest: string | null }>(),
+      MAX(subscribed_at) AS latest,
+      COUNT(*) - (SELECT COUNT(*) FROM newsletter_unsubscribes) AS active
+      FROM newsletter_subscribers`).first<{ total: number; last7: number; last30: number; latest: string | null; active: number }>(),
     env.DB.prepare(`SELECT COUNT(*) AS total FROM newsletter_subscribers${filtered.sql}`).bind(...filtered.bindings).first<{ total: number }>(),
     env.DB.prepare(`SELECT id, email, name, phone, subscribed_at, notification_status, notification_error, confirmation_status, confirmation_error
       FROM newsletter_subscribers${filtered.sql} ORDER BY subscribed_at ${filters.sort === "asc" ? "ASC" : "DESC"} LIMIT ? OFFSET ?`)
       .bind(...filtered.bindings, PAGE_SIZE, offset).all<Member>(),
   ]);
   return {
-    summary: { total: summary?.total ?? 0, last7: summary?.last7 ?? 0, last30: summary?.last30 ?? 0, latest: summary?.latest ?? null },
+    summary: { total: summary?.total ?? 0, active: summary?.active ?? 0, last7: summary?.last7 ?? 0, last30: summary?.last30 ?? 0, latest: summary?.latest ?? null },
     filteredTotal: count?.total ?? 0,
     members: members.results,
   };
