@@ -5,6 +5,7 @@ import { getDashboard, parseFilters, PAGE_SIZE } from "./data";
 import BroadcastComposer from "./BroadcastComposer";
 import "./admin.css";
 import "./broadcast.css";
+import "./mic.css";
 
 export const dynamic = "force-dynamic";
 
