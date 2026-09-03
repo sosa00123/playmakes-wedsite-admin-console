@@ -12,15 +12,7 @@ export default function Home() {
   const soundtrackRef = useRef<HTMLAudioElement>(null);
   const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState(0);
-  const [photo, setPhoto] = useState<string | null>(null);
-  const [fit, setFit] = useState(100);
-  const [fitX, setFitX] = useState(0);
-  const [fitY, setFitY] = useState(0);
-  const [rotation, setRotation] = useState(0);
   const [sizeChart, setSizeChart] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
-  const [tryOnStarted, setTryOnStarted] = useState(false);
-  const [tryOnMessage, setTryOnMessage] = useState("");
   const [showSplash, setShowSplash] = useState(true);
   const [signupState, setSignupState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [signupMessage, setSignupMessage] = useState("");
@@ -61,35 +53,6 @@ export default function Home() {
     return () => { document.removeEventListener("keydown", closeOnEscape); document.body.style.overflow = ""; };
   }, [sizeChart]);
 
-  function loadPhoto(file?: File) {
-    if (selectedProduct === null) {
-      setTryOnMessage("Please select a product before uploading.");
-      return;
-    }
-    if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => { setPhoto(String(reader.result)); setFit(100); setFitX(0); setFitY(0); setRotation(0); };
-    reader.readAsDataURL(file);
-  }
-
-  function selectForTryOn(index: number) {
-    setSelectedProduct(index);
-    setTryOnStarted(false);
-    setTryOnMessage("");
-    setPhoto(null);
-    window.setTimeout(() => document.getElementById("try-on")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
-  }
-
-  function launchTryOn() {
-    if (selectedProduct === null) {
-      setTryOnMessage("Please select a product before uploading.");
-      return;
-    }
-    setTryOnMessage("");
-    setTryOnStarted(true);
-    window.setTimeout(() => document.querySelector(".photoStage")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
-  }
-
   async function submitSignup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -121,7 +84,7 @@ export default function Home() {
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="mobile-navigation">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
         <nav id="mobile-navigation" className={menu ? "open" : ""}>
-          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="/shop" onClick={() => setMenu(false)}>Shop</a><a href="#try-on" onClick={() => setMenu(false)}>Try it on</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
+          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="/shop" onClick={() => setMenu(false)}>Shop</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
         </nav>
         <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>
       </header>
@@ -163,38 +126,10 @@ export default function Home() {
       <section className="shop" id="shop">
         <div className="sectionHead"><div><p>02 / FEATURED PLAYMAKERS</p><h2>Featured lineup</h2></div><a href="/shop">Shop now →</a></div>
         <div className="grid">
-          {products.map((p, i) => <article className={`product ${selectedProduct === i ? "selectedForTryOn" : ""}`} key={p.name}>
+          {products.map((p, i) => <article className="product" key={p.name}>
             <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
             <div className="productInfo"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><strong>{p.price}</strong></div>
-            <button className="tryOnSelect" type="button" onClick={() => selectForTryOn(i)} aria-pressed={selectedProduct === i}>{selectedProduct === i ? "Selected for try-on ✓" : "Select for try-on"}</button>
           </article>)}
-        </div>
-      </section>
-
-      <section className="tryOn" id="try-on">
-        <div className="tryIntro">
-          <p className="eyebrow">VIRTUAL FITTING ROOM / BETA</p>
-          <h2>See yourself<br/><em>in PlayMakers.</em></h2>
-          <p>Select a product from the latest drop, then launch the fitting room and upload a clear, front-facing photo.</p>
-          <button className="launchTryOn" type="button" onClick={launchTryOn}>See Yourself in PlayMakers <span>↗</span></button>
-          {selectedProduct !== null && <p className="selectedProductLabel">Selected: <strong>{products[selectedProduct].name}</strong></p>}
-          {tryOnMessage && <p className="tryOnMessage" role="alert">{tryOnMessage}</p>}
-          <div className="privacy"><span>◉</span><div><strong>Your photo never leaves your device.</strong><small>The preview runs entirely in your browser. PlayMakers does not upload or save it.</small></div></div>
-        </div>
-        <div className="fittingRoom">
-          <div className={`photoStage ${photo ? "hasPhoto" : ""}`}>
-            {photo && selectedProduct !== null ? <><img src={photo} alt="Your uploaded photo"/><div className={`wearable wearable-product preview-${products[selectedProduct].cls}`} style={{"--fit": fit / 100, "--fit-x": `${fitX}%`, "--fit-y": `${fitY}%`, "--rotation": `${rotation}deg`} as React.CSSProperties}><span>{products[selectedProduct].name}</span></div></> : tryOnStarted && selectedProduct !== null ? <label className="uploadPrompt">
-              <span className="uploadIcon">＋</span><strong>ADD YOUR PHOTO</strong><small>Best with a full-body, front-facing photo</small><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => loadPhoto(e.target.files?.[0])}/>
-            </label> : <div className="tryOnStandby"><span>01</span><strong>{selectedProduct === null ? "SELECT A PRODUCT" : "READY TO TRY IT ON"}</strong><small>{selectedProduct === null ? "Choose an item from the latest drop first." : `Click “See Yourself in PlayMakers” to continue with ${products[selectedProduct].name}.`}</small></div>}
-            {photo && <button className="changePhoto" onClick={() => setPhoto(null)}>Change photo</button>}
-          </div>
-          <div className="fitControls">
-            <button className="sizeChartTrigger" type="button" onClick={() => setSizeChart(true)} aria-haspopup="dialog">US size chart <span>↗</span></button>
-            <div className="selectedPreviewProduct">{selectedProduct !== null ? <><span>Selected product</span><img src={products[selectedProduct].img} alt=""/><strong>{products[selectedProduct].name}</strong><small>{products[selectedProduct].color}</small></> : <><span>Selected product</span><strong>None selected</strong><small>Choose an item above to begin.</small></>}</div>
-            <label className="fitSlider">Adjust preview size <span>{fit}%</span><input type="range" min="75" max="130" value={fit} onChange={(e) => setFit(Number(e.target.value))}/></label>
-            {photo && <div className="positionControls"><label>Move left / right <span>{fitX}</span><input type="range" min="-35" max="35" value={fitX} onChange={(e) => setFitX(Number(e.target.value))}/></label><label>Move up / down <span>{fitY}</span><input type="range" min="-35" max="35" value={fitY} onChange={(e) => setFitY(Number(e.target.value))}/></label><label>Rotate <span>{rotation}°</span><input type="range" min="-20" max="20" value={rotation} onChange={(e) => setRotation(Number(e.target.value))}/></label></div>}
-            <p className="previewNote">Free browser preview only—not a guarantee of size or fit. Use the controls to fine-tune placement for your pose.</p>
-          </div>
         </div>
       </section>
 

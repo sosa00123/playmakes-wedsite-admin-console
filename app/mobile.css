@@ -73,7 +73,7 @@
   }
   .heroCampaign figcaption { max-width: calc(100% - 16px); line-height: 1.35; }
 
-  .manifesto, .playPrinciples, .shop, .tryOn, .story, .newsletter {
+  .manifesto, .playPrinciples, .shop, .story, .newsletter {
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -100,8 +100,6 @@
   .productInfo { gap: 16px; }
   .productInfo h3 { font-size: 15px; }
 
-  .tryOn { gap: 44px; padding-top: 76px; padding-bottom: 84px; }
-  .tryOn h2 { font-size: clamp(46px, 14vw, 62px); }
   .privacy { margin-top: 30px; }
   .fittingRoom { margin: 0; min-height: 0; }
   .photoStage { min-height: 72vh; max-height: 680px; }
@@ -110,7 +108,6 @@
   .fitControls { padding: 26px 16px 30px; }
   .lookOptions { grid-template-columns: 1fr; }
   .lookOptions button { min-height: 58px; padding: 13px 15px; }
-  .fitSlider input { min-height: 34px; }
 
   .story { gap: 48px; padding-top: 76px; padding-bottom: 82px; }
   .storyMark { width: min(78vw, 300px); }
@@ -128,7 +125,7 @@
   header .logo { width: 96px; }
   .bag { font-size: 0; }
   .bag b { font-size: 11px; }
-  .heroCopy, .manifesto, .playPrinciples, .shop, .tryOn, .story, .newsletter { padding-left: 16px; padding-right: 16px; }
+  .heroCopy, .manifesto, .playPrinciples, .shop, .story, .newsletter { padding-left: 16px; padding-right: 16px; }
   .hero h1 { font-size: 64px; }
   .heroCampaign { min-height: 540px; }
   .fittingRoom { margin-left: -16px; margin-right: -16px; }

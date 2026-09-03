@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./logo.css";
-import "./tryon.css";
 import "./slogan.css";
 import "./product-image.css";
 import "./campaign.css";
