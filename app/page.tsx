@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const products = [
-  { name: "Aqua Zip Romper", type: "Ribbed stretch knit", price: "$88", color: "Playmaker Aqua", cls: "romper", img: "/aqua-zip-romper.png" },
-  { name: "Royal Flare Set", type: "Sculpted stretch jersey", price: "$118", color: "Royal Blue", cls: "royal", img: "/royal-flare-set.png" },
-  { name: "Play Count Camo Hoodie", type: "Heavyweight brushed fleece", price: "$108", color: "Field Camo", cls: "camoProduct", img: "/camo-play-count-hoodie.png" },
-];
+import "./storefront.css";
+import { catalog } from "./shop/catalog";
 
 export default function Home() {
+  const [collection, setCollection] = useState("tracksuits");
+  const products = catalog.filter(p => p.category === collection && p.image).slice(0,4);
   const soundtrackRef = useRef<HTMLAudioElement>(null);
   const [menu, setMenu] = useState(false);
-  const [cart, setCart] = useState(0);
+  const [cart] = useState(0);
   const [sizeChart, setSizeChart] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [signupState, setSignupState] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -77,29 +75,24 @@ export default function Home() {
   }
 
   return (
-    <main>
+    <main className="storefront">
       {showSplash && <div className="splashScreen" aria-hidden="true"><div className="splashLogo"><img src="/playmakers-logo.png" alt=""/><span>MAKE EVERY PLAY COUNT</span></div></div>}
       <div className="ticker"><span>Free shipping over $150</span><span>Make Every Play Count</span><span>Easy returns in 30 days</span></div>
       <header>
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="mobile-navigation">{menu ? "Close" : "Menu"}</button>
         <a className="logo" href="#top" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="PlayMakers" /></a>
         <nav id="mobile-navigation" className={menu ? "open" : ""}>
-          <a href="#new" onClick={() => setMenu(false)}>New drop</a><a href="/shop" onClick={() => setMenu(false)}>Shop</a><a href="#story" onClick={() => setMenu(false)}>Our story</a>
+          <a href="/shop" onClick={() => setMenu(false)}>New arrivals</a><a href="/shop?category=tracksuits" onClick={() => setMenu(false)}>Men</a><a href="/shop?category=women" onClick={() => setMenu(false)}>Women</a><a href="/shop?category=accessories" onClick={() => setMenu(false)}>Accessories</a>
         </nav>
         <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>
       </header>
 
       <section className="hero" id="top">
         <div className="heroCopy">
-          <p className="eyebrow">GUIDING STYLE IN MOTION / SEASON 01</p>
-          <h1>PLAY<br/><i>MAKERS.</i></h1>
-          <p className="brandSlogan">MAKE EVERY PLAY COUNT.</p>
-          <p className="lede">Elevated essentials for every move—before the lights, after the buzzer, and everywhere between.</p>
+          <p className="eyebrow">PLAYMAKERS / THE LATEST COLLECTION</p>
+          <h1>MAKE EVERY<br/>PLAY COUNT.</h1>
+          <p className="lede">Built for the next move.</p>
           <a className="cta light" href="/shop">Shop now <span>↗</span></a>
-          <div className="soundtrack">
-            <div><span className="soundPulse" aria-hidden="true">♪</span><p><strong>PLAYMAKERS SOUNDTRACK</strong><small>Press play to set the tone</small></p></div>
-            <audio ref={soundtrackRef} autoPlay controls loop preload="auto" src="/playmakers-theme.mp3">Your browser does not support audio playback.</audio>
-          </div>
         </div>
         <div className="heroCampaign" aria-label="PlayMakers campaign models">
           <figure className="campaignMain"><img src="/campaign-camo.png" alt="Two models wearing black and pink PlayMakers camouflage tracksuits"/><figcaption>NIGHT SHIFT / CAMO SETS</figcaption></figure>
@@ -109,34 +102,31 @@ export default function Home() {
         <div className="sideNote">DESIGNED TO MOVE / MADE TO LAST</div>
       </section>
 
-      <section className="manifesto" id="new">
-        <div className="manifestoLabel"><span>01</span><p>WELCOME TO PLAYMAKERS</p></div>
-        <div className="manifestoCopy"><h2>Uniforms for the<br/><em>everyday arena.</em></h2><p className="body">PlayMakers is a movement built for the people who create momentum. We make bold, considered clothes with premium weight, intentional shape, and zero sidelines.</p><a href="#story">Learn more →</a></div>
-      </section>
-
-      <section className="playPrinciples" aria-labelledby="principles-title">
-        <div className="principlesIntro"><p>OUR DIRECTION</p><h2 id="principles-title">Built around<br/>the next move.</h2></div>
-        <div className="principleGrid">
-          <article><span>01</span><h3>CREATE</h3><p>Original design, confident lines, and pieces that make their own lane.</p></article>
-          <article><span>02</span><h3>MOVE</h3><p>Every silhouette is shaped for comfort, motion, and the everyday arena.</p></article>
-          <article><span>03</span><h3>LEAD</h3><p>Clothes for the people who set the pace instead of waiting for the play.</p></article>
-        </div>
-      </section>
-
       <section className="shop" id="shop">
-        <div className="sectionHead"><div><p>02 / FEATURED PLAYMAKERS</p><h2>Featured lineup</h2></div><a href="/shop">Shop now →</a></div>
-        <div className="grid">
-          {products.map((p, i) => <article className="product" key={p.name}>
-            <div className={`productArt ${p.cls}`}><span className="num">0{i+1}</span>{p.img ? <img className="productPhoto" src={p.img} alt={`${p.name}, front and back view`} /> : <div className="garment"><small>PM</small></div>}<button onClick={() => setCart(cart+1)} aria-label={`Add ${p.name} to bag`}>Quick add +</button></div>
-            <div className="productInfo"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><strong>{p.price}</strong></div>
+        <div className="dropTabs" aria-label="Latest collections">
+          <button aria-pressed={collection === "tracksuits"} onClick={() => setCollection("tracksuits")}>MEN’S LATEST DROP</button>
+          <button aria-pressed={collection === "women"} onClick={() => setCollection("women")}>WOMEN’S LATEST DROP</button>
+        </div>
+        <div className="dropGrid" aria-live="polite">
+          {products.map(p => <article className="dropCard" key={p.slug}>
+            <a className="dropImage" href={`/shop/${p.slug}`}><span>NEW ARRIVAL</span><img src={p.image} alt={p.name} loading="lazy"/><b>VIEW PRODUCT</b></a>
+            <a className="dropName" href={`/shop/${p.slug}`}>{p.name}</a><p>{p.color}</p><strong>{p.price}</strong>
           </article>)}
         </div>
+        <a className="collectionLink" href={`/shop?category=${collection}`}>VIEW THE COLLECTION</a>
       </section>
 
-      <section className="story" id="story">
-        <div className="storyMark"><img src="/playmakers-logo.png" alt="" /></div>
-        <div><p className="eyebrow">MAKE EVERY PLAY COUNT</p><h2>Good players react.<br/><em>Playmakers decide.</em></h2><p>Every Playmakers piece is built around a simple idea: what you wear should keep up with where you're going. We obsess over weight, drape, and durability so you can focus on the next move.</p><a className="cta dark" href="#shop">Read our story <span>↗</span></a></div>
+      <section className="campaignFeature" id="story">
+        <img src="/campaign-pink.png" alt="PlayMakers navy and gold training set campaign" loading="lazy"/>
+        <div><p>ON YOUR TERMS. AT YOUR PACE.</p><h2>BUILT FOR<br/>THE NEXT MOVE.</h2><a className="cta" href="/shop">SHOP PLAYMAKERS</a></div>
       </section>
+      <section className="brandNote"><p>MAKE EVERY PLAY COUNT</p><h2>Good players react. Playmakers decide.</h2><p>Bold design. Intentional shape. Zero sidelines. Clothes for the people who create momentum, wherever the next move takes them.</p></section>
+      <section className="collectionTiles" aria-label="Shop the collections">
+        <a href="/shop?category=tracksuits"><img src="/tracksuit-black-model.webp" alt="Men’s signature tracksuit" loading="lazy"/><span>MEN’S COLLECTION</span></a>
+        <a href="/shop?category=women"><img src="/campaign-black-gold.png" alt="Women’s PlayMakers field set" loading="lazy"/><span>WOMEN’S COLLECTION</span></a>
+        <a href="/shop?category=accessories"><img src="/womens-signature-duffel.png" alt="PlayMakers signature duffel" loading="lazy"/><span>ACCESSORIES</span></a>
+      </section>
+      <section className="storeSoundtrack"><span>THE PLAYMAKERS SOUNDTRACK</span><audio ref={soundtrackRef} autoPlay controls loop preload="auto" src="/playmakers-theme.mp3" aria-label="Playmakers soundtrack"/></section>
 
       <section className="newsletter"><p>GET ON THE ROSTER</p><h2>First look. First pick.</h2><form onSubmit={submitSignup}><label className="srOnly" htmlFor="signup-name">Name (optional)</label><input id="signup-name" name="name" type="text" autoComplete="name" maxLength={100} placeholder="NAME (OPTIONAL)"/><label className="srOnly" htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="EMAIL ADDRESS" required/><label className="srOnly" htmlFor="signup-phone">Phone (optional)</label><input id="signup-phone" name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="PHONE (OPTIONAL)"/><div className="signupHoneypot" aria-hidden="true"><label htmlFor="signup-company">Company</label><input id="signup-company" name="company" type="text" tabIndex={-1} autoComplete="off"/></div><button disabled={signupState === "submitting"}>{signupState === "submitting" ? "Joining…" : "Join the team →"}</button></form>{signupMessage && <p className={`signupMessage ${signupState}`} role="status" aria-live="polite">{signupMessage}</p>}</section>
       <footer><a className="logo footerLogo" href="#top"><img src="/playmakers-logo.png" alt="PlayMakers" /></a><div><a href="https://www.instagram.com/wearplaymakers?igsi=MXF0cjI1aHE2ZHhlaQ==" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@wearplaymakers4?_r=1&_t=ZT-993gvWlPI9m" target="_blank" rel="noreferrer">TikTok</a><a href="mailto:wearplaymakers@gmail.com">Contact</a></div><p>© 2026 PLAYMAKERS</p></footer>
@@ -158,3 +148,5 @@ export default function Home() {
     </main>
   );
 }
+
+
