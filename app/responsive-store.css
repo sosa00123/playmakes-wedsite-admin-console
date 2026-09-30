@@ -27,6 +27,11 @@ html .detailPage .colorOptionGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 html .detailPage .colorOptionGrid button{overflow-wrap:anywhere;padding:10px;font-size:12px}
 html .storefront .newsletter input{font-size:16px}html .storefront .newsletter button{min-height:48px}
 /* Tablet navigation and campaign layouts need room for both image and copy. */
+/* Preserve the model's face instead of stretching a portrait across a wide banner. */
+html .storefront .campaignFeature{height:auto;min-height:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#111}
+html .storefront .campaignFeature>img{position:static;display:block;width:100%;height:auto;max-height:820px;object-fit:contain;object-position:center top}
+html .storefront .campaignFeature>div{padding:clamp(32px,5vw,80px);min-width:0}
+html .storefront .campaignFeature:after{display:none}
 @media(max-width:1100px){
  html .storefront>header{height:72px;padding:0 20px}
  html .storefront>header .logo{width:135px;height:64px}
