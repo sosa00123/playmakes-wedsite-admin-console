@@ -1,5 +1,14 @@
 import { integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
+export const shoppingBagItems = sqliteTable("shopping_bag_items", {
+  bagId: text("bag_id").notNull(),
+  slug: text("slug").notNull(),
+  color: text("color").notNull(),
+  size: text("size").notNull(),
+  quantity: integer("quantity").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [primaryKey({columns:[table.bagId,table.slug,table.color,table.size]})]);
+
 export const tryonUsage = sqliteTable("tryon_usage", {
   scope: text("scope").notNull(),
   period: text("period").notNull(),

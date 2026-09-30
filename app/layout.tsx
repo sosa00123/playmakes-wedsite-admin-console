@@ -10,6 +10,8 @@ import "./fortvega-layout.css";
 import "./mobile.css";
 import "./size-chart.css";
 import "./splash.css";
+import "./responsive-store.css";
+import "./bag/bag.css";
 
 export const metadata: Metadata = {
   title: "Playmakers — Make Every Play Count",
@@ -30,3 +32,4 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body>{children}</body></html>;
 }
+

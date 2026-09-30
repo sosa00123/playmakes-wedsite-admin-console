@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useState} from 'react';
+export default function BagLink(){const[count,setCount]=useState<number|null>(null);useEffect(()=>{const load=()=>{void fetch('/api/bag').then(r=>r.ok?r.json():null).then(b=>{if(b)setCount(b.count)}).catch(()=>{});};load();window.addEventListener('bag-updated',load);window.addEventListener('pageshow',load);return()=>{window.removeEventListener('bag-updated',load);window.removeEventListener('pageshow',load);};},[]);return <a href="/bag" className="bag storeBagLink" aria-label={count===null?'View shopping bag':`View shopping bag, ${count} items`}>Bag {count!==null&&<b>{count}</b>}</a>}

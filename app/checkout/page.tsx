@@ -1,0 +1,2 @@
+import BagLink from '../bag-link';
+export default function CheckoutPage(){return <main className="bagPage"><header className="bagHeader"><a href="/" aria-label="Playmakers home"><img src="/playmakers-logo.png" alt="Playmakers"/></a><a href="/shop">Shop</a><BagLink/></header><section className="bagContent"><h1>Checkout</h1><div className="emptyBag"><h2>Online payments are not available yet.</h2><p>Your bag is saved. You can review your items, colors, sizes, and quantities while we finish setting up payments.</p><a href="/bag">Return to your bag</a></div></section></main>}

@@ -1,0 +1,93 @@
+/* Shared image frames keep the complete garment visible at every breakpoint. */
+html .storefront .dropCard,html .catalogPage .catalogCard{min-width:0;display:flex;flex-direction:column}
+html .storefront .dropImage,html .catalogPage .catalogVisual{flex:none;width:100%;aspect-ratio:3/4;background:#f3f3f3}
+html .storefront .dropImage img,html .catalogPage .catalogVisual>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;transform:none}
+html .storefront .dropImage:hover img{transform:none}
+html .storefront .dropName,html .catalogPage .catalogInfo h3{overflow-wrap:anywhere;line-height:1.5}
+html .storefront .dropName{min-height:4.5em}
+html .catalogPage .catalogInfo{flex:1;display:flex;flex-direction:column;gap:8px}
+html .catalogPage .catalogInfo>div{flex:1}html .catalogPage .catalogInfo strong{white-space:normal}
+html .catalogPage .catalogAdd{flex:none;justify-content:center;text-align:center}
+html .storefront .collectionTiles>a{display:flex;flex-direction:column;aspect-ratio:auto;min-width:0;background:#f3f3f3}
+html .storefront .collectionTiles img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center}
+html .storefront .collectionTiles span{position:static;flex:1;display:grid;place-items:center;background:#111;padding:18px 12px;font-size:clamp(14px,1.6vw,22px);line-height:1.4}
+html .detailPage .detailGallery,html .detailPage .detailInfo,html .detailPage .detailLayout>*{min-width:0}
+html .detailPage .detailMain{height:auto;min-height:0;aspect-ratio:3/4;max-height:850px}
+html .detailPage .detailMain img{display:block;width:100%;height:100%;object-fit:contain}
+html .detailPage .detailMain.graphic img{transform:scale(2.25)}
+html .detailPage .relatedProducts>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;align-items:stretch}
+html .detailPage .relatedProducts a{min-width:0;display:flex;flex-direction:column;gap:10px}
+html .detailPage .relatedProducts img,html .detailPage .relatedPlaceholder{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#f3f3f3}
+html .detailPage .relatedProducts span{line-height:1.5;overflow-wrap:anywhere}
+html .detailPage .relatedProducts strong{margin-top:auto}
+html .detailPage .galleryTabs{grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+html .detailPage .galleryTabs button{min-width:0;padding:10px 4px;line-height:1.35;min-height:48px}
+html .detailPage .detailInfo h1{overflow-wrap:anywhere}
+html .detailPage .colorOptionGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html .detailPage .colorOptionGrid button{overflow-wrap:anywhere;padding:10px;font-size:12px}
+html .storefront .newsletter input{font-size:16px}html .storefront .newsletter button{min-height:48px}
+/* Tablet navigation and campaign layouts need room for both image and copy. */
+@media(max-width:1100px){
+ html .storefront>header{height:72px;padding:0 20px}
+ html .storefront>header .logo{width:135px;height:64px}
+ html .storefront>header .menu{display:block;position:absolute;left:20px;font-size:13px;min-width:48px;min-height:48px;border:0;background:transparent;color:#111}
+ html .storefront>header .bag{right:20px;min-height:48px}
+ html .storefront>header nav{display:none}
+ html .storefront>header nav.open{display:flex;position:absolute;inset:72px 0 auto;width:100%;max-height:calc(100svh - 108px);overflow:auto;background:white;color:#111;padding:20px;gap:0;flex-direction:column;box-shadow:0 16px 24px #0002}
+ html .storefront>header nav.open a{display:flex;align-items:center;min-height:48px;padding:10px 0;border-bottom:1px solid #ddd;font-size:14px}
+ html .storefront .hero{height:auto;min-height:0;max-height:none;display:grid;grid-template-columns:1fr 1fr;padding:0;align-items:center;background:#111}
+ html .storefront .hero:after,html .storefront .campaignFeature:after{display:none}
+ html .storefront .heroCampaign{position:static;inset:auto;grid-column:2;grid-row:1;width:100%;height:auto;min-height:0;align-self:center}
+ html .storefront .heroCampaign figure{height:auto;margin:0}
+ html .storefront .heroCampaign img{height:auto;width:100%;object-fit:contain}
+ html .storefront .heroCopy{grid-column:1;grid-row:1;padding:32px;max-width:100%;min-width:0}
+ html .storefront .hero h1{font-size:clamp(32px,5vw,56px)}
+ html .storefront .hero .eyebrow{line-height:1.6;letter-spacing:1px}
+ html .storefront .campaignFeature{height:auto;min-height:0;padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ html .storefront .campaignFeature>img{position:static;height:auto;width:100%;object-fit:contain}
+ html .storefront .campaignFeature>div{padding:32px;min-width:0}
+ html .storefront .campaignFeature h2{font-size:clamp(32px,4vw,50px)}
+ html .storefront .campaignFeature p{line-height:1.6;letter-spacing:1px}
+ html .storefront .dropGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+ html .catalogPage .catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html .detailPage .detailLayout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ html .detailPage .detailInfo{padding:30px 22px}html .detailPage .detailInfo h1{font-size:30px}
+ html .detailPage .sizeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html .detailPage .buyRow{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ html .storefront .hero,html .storefront .campaignFeature{display:flex;flex-direction:column;align-items:stretch}
+ html .storefront .heroCampaign{order:0}html .storefront .heroCopy{order:1;padding:26px 20px 32px}
+ html .storefront .hero h1{font-size:clamp(34px,10vw,52px);line-height:1.04;margin:14px 0}
+ html .storefront .hero .lede{margin:12px 0}html .storefront .hero .eyebrow{margin:0;font-size:12px}
+ html .storefront .campaignFeature>div{padding:26px 20px 32px}
+ html .storefront .campaignFeature h2{font-size:36px}
+ html .storefront .shop{padding:28px 12px 40px}html .storefront .dropGrid{gap:24px 12px}
+ html .storefront .dropTabs{gap:16px}html .storefront .dropTabs button{font-size:13px;min-height:48px}
+ html .storefront .dropImage>span{font-size:12px;padding:4px;top:6px;left:6px}
+ html .storefront .collectionTiles{padding:0 12px 36px;gap:12px}
+ html .storefront .collectionTiles>a:last-child{aspect-ratio:auto;grid-column:1/-1}
+ html .storefront .collectionTiles>a:last-child img{aspect-ratio:3/2}
+ html .storefront .collectionLink{padding:16px 20px;font-size:12px}
+ html .storefront .newsletter{padding:45px 20px}
+ html .storefront footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+ html .catalogPage .shopHeader{grid-template-columns:1fr auto 1fr}html .catalogPage .backHome{grid-column:3;justify-self:end}
+ html .catalogPage .catalogHeading{gap:12px}html .catalogPage .catalogHeading h2{font-size:24px;overflow-wrap:normal}
+ html .catalogPage .catalogHeading>span{white-space:nowrap}
+ html .catalogPage .catalogSection{padding:28px 12px 45px}
+ html .catalogPage .catalogGrid{gap:28px 12px}
+ html .catalogPage .catalogInfo h3{font-size:14px}html .catalogPage .catalogInfo strong{font-size:13px}
+ html .detailPage .detailLayout{grid-template-columns:minmax(0,1fr)}
+ html .detailPage .detailGallery{padding:12px}html .detailPage .detailMain{max-height:none}
+ html .detailPage .detailHeader{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+ html .detailPage .detailHeader>span{overflow-wrap:anywhere;font-size:12px;letter-spacing:0}
+ html .detailPage .detailInfo{padding:28px 18px 45px}
+ html .detailPage .relatedProducts{padding:40px 12px}html .detailPage .relatedProducts h2{font-size:30px}
+ html .detailPage .relatedProducts>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ html .detailPage .relatedProducts a{flex:none}
+ html .detailPage .colorOptionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html .detailPage .detailModal h2{font-size:26px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html .storefront .dropImage img,html .detailPage .detailMain img{transition:none}}
+
+.inlineColors{padding:0;border:0;margin:0 0 26px;min-width:0}.inlineColors legend{font-size:14px;font-weight:bold;margin-bottom:12px}.inlineColors>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inlineColors button{min-height:48px;padding:10px;border:1px solid #aaa;background:white;font-size:14px;cursor:pointer;overflow-wrap:anywhere}.inlineColors button[aria-pressed=true]{background:#111;color:white;border-color:#111}.detailNotice a{text-decoration:underline;font-weight:bold}.detailPage .detailHeader>.storeBagLink{justify-self:end}.catalogPage .shopHeader>.storeBagLink{justify-self:end}.relatedPlaceholder{display:grid!important;place-items:center;font-size:14px;color:#666}@media(max-width:600px){html .catalogPage .backHome{grid-column:2;justify-self:center}}

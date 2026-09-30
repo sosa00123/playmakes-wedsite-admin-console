@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./storefront.css";
+import BagLink from "./bag-link";
 import { catalog } from "./shop/catalog";
 
 export default function Home() {
@@ -9,7 +10,7 @@ export default function Home() {
   const products = catalog.filter(p => p.category === collection && p.image).slice(0,4);
   const soundtrackRef = useRef<HTMLAudioElement>(null);
   const [menu, setMenu] = useState(false);
-  const [cart] = useState(0);
+
   const [sizeChart, setSizeChart] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [signupState, setSignupState] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -84,7 +85,7 @@ export default function Home() {
         <nav id="mobile-navigation" className={menu ? "open" : ""}>
           <a href="/shop" onClick={() => setMenu(false)}>New arrivals</a><a href="/shop?category=tracksuits" onClick={() => setMenu(false)}>Men</a><a href="/shop?category=women" onClick={() => setMenu(false)}>Women</a><a href="/shop?category=accessories" onClick={() => setMenu(false)}>Accessories</a>
         </nav>
-        <button className="bag" aria-label={`${cart} items in bag`}>Bag <b>{cart}</b></button>
+        <BagLink/>
       </header>
 
       <section className="hero" id="top">
@@ -148,5 +149,6 @@ export default function Home() {
     </main>
   );
 }
+
 
 
