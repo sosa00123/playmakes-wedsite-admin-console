@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BagLink from "../../bag-link";
 import { collections } from "./collections";
+import { lookbookImages } from "./images";
 import "../shop.css";
 import "./collections.css";
 
@@ -8,6 +9,21 @@ export const metadata: Metadata = {
   title: "PlayMakers Collections",
   description: "Explore the PlayMakers collections in our original lookbooks.",
 };
+
+function CollectionImage({ slug, name, priority }: { slug: string; name: string; priority: boolean }) {
+  const { width, height, widths } = lookbookImages[slug];
+  return <img
+    src={`/lookbook/${slug}-${widths[1] ?? widths[0]}.webp`}
+    srcSet={widths.map(size => `/lookbook/${slug}-${size}.webp ${size}w`).join(", ")}
+    sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 767px) 92vw, (max-width: 1552px) 49vw, 765px"
+    width={width}
+    height={height}
+    alt={`PlayMakers ${name} collection mockup`}
+    loading={priority ? "eager" : "lazy"}
+    fetchPriority={priority ? "high" : undefined}
+    decoding="async"
+  />;
+}
 
 export default function CollectionsPage() {
   return <main className="catalogPage lookbookPage">
@@ -27,7 +43,7 @@ export default function CollectionsPage() {
     <div className="lookbookCollections">
       {collections.map(({ slug, name, products }, index) => <section className="lookbookCollection" key={slug} id={slug} aria-labelledby={`${slug}-title`}>
         <a className="lookbookImage" href={`/lookbook/${slug}.png`} aria-label={`View full ${name} lookbook`}>
-          <img src={`/lookbook/${slug}.png`} alt={`PlayMakers ${name} collection mockup`} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+          <CollectionImage slug={slug} name={name} priority={index === 0} />
         </a>
         <div>
           <h2 id={`${slug}-title`}>{name}</h2>
