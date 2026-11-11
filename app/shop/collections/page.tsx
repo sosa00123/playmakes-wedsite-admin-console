@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BagLink from "../../bag-link";
 import { collections } from "./collections";
 import { lookbookImages } from "./images";
+import LookbookViewer from "./lookbook-viewer";
 import "../shop.css";
 import "./collections.css";
 
@@ -37,23 +38,25 @@ export default function CollectionsPage() {
       <h1>The Lookbook</h1>
       <span>Make every play count.</span>
     </section>
-    <nav className="lookbookNav" aria-label="Collections">
-      {collections.map(({ slug, name }) => <a key={slug} href={`#${slug}`}>{name}</a>)}
-    </nav>
-    <div className="lookbookCollections">
-      {collections.map(({ slug, name, products }, index) => <section className="lookbookCollection" key={slug} id={slug} aria-labelledby={`${slug}-title`}>
-        <a className="lookbookImage" href={`/lookbook/${slug}.png`} aria-label={`View full ${name} lookbook`}>
-          <CollectionImage slug={slug} name={name} priority={index === 0} />
-        </a>
-        <div>
-          <h2 id={`${slug}-title`}>{name}</h2>
-          <ul>{products.map(({ title, detail }) => <li key={title}>
-            <strong>{title}</strong>
-            {detail && <span>{detail}</span>}
-          </li>)}</ul>
-        </div>
-      </section>)}
-    </div>
+    <LookbookViewer>
+      <nav className="lookbookNav" aria-label="Collections">
+        {collections.map(({ slug, name }) => <a key={slug} href={`#${slug}`} data-lookbook-name={name} data-lookbook-image={`/lookbook/${slug}.png`}>{name}</a>)}
+      </nav>
+      <div className="lookbookCollections">
+        {collections.map(({ slug, name, products }, index) => <section className="lookbookCollection" key={slug} id={slug} aria-labelledby={`${slug}-title`}>
+          <a className="lookbookImage" data-lookbook-name={name} data-lookbook-image={`/lookbook/${slug}.png`} href={`/lookbook/${slug}.png`} aria-label={`View full ${name} lookbook`}>
+            <CollectionImage slug={slug} name={name} priority={index === 0} />
+          </a>
+          <div>
+            <h2 id={`${slug}-title`}>{name}</h2>
+            <ul>{products.map(({ title, detail }) => <li key={title}>
+              <strong>{title}</strong>
+              {detail && <span>{detail}</span>}
+            </li>)}</ul>
+          </div>
+        </section>)}
+      </div>
+    </LookbookViewer>
     <footer className="shopFooter"><a href="/shop">Back to shop</a><p>Make Every Play Count</p></footer>
   </main>;
 }
