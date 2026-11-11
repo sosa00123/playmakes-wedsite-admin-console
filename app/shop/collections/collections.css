@@ -102,3 +102,22 @@ html:has(.lookbookViewer[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .lookbookViewerLayout > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+.lookbookProducts summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  font-weight: 700;
+}
+.lookbookProducts summary span { margin-inline-start: 8px; font-size: 13px; font-weight: 400; }
+.lookbookProductPreviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.lookbookProductPreviews figure { min-width: 0; margin: 0; }
+.lookbookProductPreviews a { display: block; background: #fff; }
+.lookbookProductPreviews a:focus-visible { outline: 2px solid #194cff; outline-offset: 2px; }
+.lookbookProductPreviews img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.lookbookProductPreviews figcaption { padding-top: 4px; font-size: 13px; }

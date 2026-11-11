@@ -49,10 +49,25 @@ export default function CollectionsPage() {
           </a>
           <div>
             <h2 id={`${slug}-title`}>{name}</h2>
-            <ul>{products.map(({ title, detail }) => <li key={title}>
-              <strong>{title}</strong>
-              {detail && <span>{detail}</span>}
-            </li>)}</ul>
+            <details className="lookbookProducts">
+              <summary>View Products <span>{products.length}</span></summary>
+              <ul>
+                {products.map(({ title, detail, previews }) => <li key={title}>
+                  <strong>{title}</strong>
+                  {detail && <span>{detail}</span>}
+                  <div className="lookbookProductPreviews">
+                    {previews.map(({ src, label }) => <figure key={src}>
+                      <a href={src} data-lookbook-name={`${title} · ${label}`} data-lookbook-image={src}
+                        aria-label={`Enlarge ${title}, ${label}`}>
+                        <img src={src} alt={`${title}, ${label.toLowerCase()} from Printify`}
+                          width={300} height={300} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>{label}</figcaption>
+                    </figure>)}
+                  </div>
+                </li>)}
+              </ul>
+            </details>
           </div>
         </section>)}
       </div>
