@@ -31,10 +31,10 @@ export default function LookbookViewer({ children }: { children: ReactNode }) {
       opener.current?.focus();
     }}>
       <div className="lookbookViewerLayout">
-        <header className="lookbookViewerHeader">
+        <div className="lookbookViewerHeader">
           <h2>{mockup?.name}</h2>
           <form method="dialog"><button type="submit" autoFocus>Close</button></form>
-        </header>
+        </div>
         {mockup && <img src={mockup.src} alt={`PlayMakers ${mockup.name} collection mockup`} />}
       </div>
     </dialog>
