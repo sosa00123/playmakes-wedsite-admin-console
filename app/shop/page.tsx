@@ -25,7 +25,7 @@ export default function ShopPage() {
   return <main className="catalogPage">
     <header className="shopHeader">
       <a className="shopWordmark" href="/" aria-label="PlayMakers home"><img src="/playmakers-logo.png" alt="PlayMakers"/></a>
-      <a className="backHome" href="/">Home</a>
+      <div className="backHome" style={{display:"flex",gap:12}}><a href="/">Home</a><a href="/shop/collections">Lookbook</a></div>
       <BagLink/>
     </header>
     <section className="shopHero"><p>PLAYMAKERS / THE FULL LINEUP</p><h1>THE COLLECTION</h1><span>Make every play count.</span></section>

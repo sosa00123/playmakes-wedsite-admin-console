@@ -1,0 +1,15 @@
+.lookbookPage .shopHero h1 { font-size: clamp(48px, 11vw, 150px); line-height: .88; }
+.lookbookNav { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 4vw; background: #111; color: #fff; }
+.lookbookNav a { padding: 10px 12px; border: 1px solid #666; font-size: 13px; }
+.lookbookNav a:hover, .lookbookNav a:focus-visible { background: #d9ff43; color: #111; }
+.lookbookCollections { max-width: 1400px; margin: auto; padding: 12px 4vw 72px; }
+.lookbookCollection { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; padding: 32px 0; border-bottom: 1px solid #bdb9ae; scroll-margin-top: 92px; }
+.lookbookImage { align-self: start; display: block; background: #161616; }
+.lookbookImage img { display: block; width: 100%; height: auto; }
+.lookbookCollection h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 54px); line-height: 1; }
+.lookbookCollection ul { list-style: none; padding: 0; margin: 0; }
+.lookbookCollection li { border-top: 1px solid #bdb9ae; padding: 11px 0; }
+.lookbookCollection li span { display: block; margin-top: 4px; font-size: 13px; }
+@media (max-width: 700px) {
+  .lookbookCollection { grid-template-columns: 1fr; gap: 20px; scroll-margin-top: 76px; }
+}
