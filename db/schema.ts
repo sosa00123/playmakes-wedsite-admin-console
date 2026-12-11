@@ -53,3 +53,27 @@ export const newsletterUnsubscribes = sqliteTable("newsletter_unsubscribes", {
   subscriberId: text("subscriber_id").primaryKey(),
   unsubscribedAt: text("unsubscribed_at").notNull(),
 });
+
+// Private provider snapshots: intentionally separate from the storefront catalog.
+export const printifyCatalogDrafts = sqliteTable("printify_catalog_drafts", {
+  shopId: text("shop_id").notNull(),
+  productId: text("product_id").notNull(),
+  title: text("title").notNull(),
+  payload: text("payload").notNull(),
+  status: text("status").notNull().default("draft"),
+  notes: text("notes").notNull().default(""),
+  importedAt: text("imported_at").notNull(),
+  reviewedBy: text("reviewed_by"),
+  reviewedAt: text("reviewed_at"),
+}, table => [primaryKey({ columns: [table.shopId, table.productId] })]);
+export const printifyImportRuns = sqliteTable("printify_import_runs", {
+  id: text("id").primaryKey(),
+  shopId: text("shop_id").notNull(),
+  page: integer("page").notNull(),
+  status: text("status").notNull(),
+  actor: text("actor").notNull(),
+  productCount: integer("product_count").notNull().default(0),
+  nextPage: integer("next_page"),
+  startedAt: text("started_at").notNull(),
+  completedAt: text("completed_at"),
+});

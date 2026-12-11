@@ -12,6 +12,8 @@ import "./size-chart.css";
 import "./splash.css";
 import "./responsive-store.css";
 import "./bag/bag.css";
+import "./store-experience.css";
+import StoreExperience from "./store-experience";
 
 export const metadata: Metadata = {
   title: "Playmakers — Make Every Play Count",
@@ -30,6 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><StoreExperience>{children}</StoreExperience></body></html>;
 }
 

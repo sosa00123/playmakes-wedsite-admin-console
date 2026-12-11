@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import sharp from 'sharp';
+const base='outputs/printify-outfit-preflight';
+const out=base+'/black-pink-set-draft';
+fs.mkdirSync(out,{recursive:true});
+const source=fs.readFileSync(base+'/originals/playmakers_logo.svg','utf8');
+const paths=[...source.matchAll(/<path\b[^>]*\bd="([^"]+)"[^>]*>/g)].map(m=>m[1]);
+if(paths.length!==35) throw Error('Unexpected logo structure');
+const pink='#d87b9e';
+const logo=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 145 970 550"><g transform="translate(0,1024) scale(.1,-.1)" fill="${pink}">${[0,1,2,4,5].map(i=>`<path d="${paths[i]}"/>`).join('')}</g></svg>`;
+fs.writeFileSync(out+'/playmakers-pink-script.svg',logo);
+await sharp(Buffer.from(logo)).resize({width:4000}).withMetadata({density:300}).png().toFile(out+'/playmakers-pink-script.png');
+fs.copyFileSync('C:/Users/new user/Downloads/ChatGPT Image Jul 25, 2026, 03_12_03 PM.png',out+'/owner-reference.png');
+fs.writeFileSync(out+'/README.md',`# Black and pink PlayMakers set — artwork preparation\n\nStatus: design draft; NOT garment print-ready. No upload or publishing.\n\nOwner requested both cropped hoodie and fitted leggings using owner-reference.png.\n\nPrepared: transparent pink PlayMakers script/crown artwork, editable vector SVG and 4000px PNG at 300 DPI. Uses existing brand vector, not lettering extracted from the photograph. Pink ${pink} is provisional pending proof.\n\nCropped hoodie: black base, pink chest script, sleeve scripts, crowned PM monogram at lower front. Pink drawstrings in the reference are physical garment components and cannot be guaranteed by printing.\n\nLeggings: black base, pink upper side/hip panels with thin curved pink accents, vertical script down outer lower leg, crowned PM at upper thigh. Photo has no unobstructed full rear view; rear layout needs review.\n\nRequired before panel export: exact cropped hoodie and leggings product/provider selections plus their official templates. Existing regular hoodie and jogger templates are incompatible. Confirm supplier offers the cropped silhouette; artwork cannot alter garment cut. Original crowned PM monogram vector is also needed to match the reference exactly. Do not substitute improvised lettering as the official monogram.\n\nNext: fit native vector design to official panels, preserve bleed/safe zones, inspect every size and seam in supplier mockups, then save unpublished drafts for owner review.\n`);
+console.log(out);

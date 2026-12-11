@@ -1,0 +1,64 @@
+.storeExperience {
+  --store-depth-shadow: 0 16px 30px rgb(0 0 0 / 18%), 0 4px 8px rgb(0 0 0 / 12%);
+  background: #111214;
+}
+.storeExperienceNav {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #25282d, #101114);
+  box-shadow: inset 0 -1px #44474d;
+  perspective: 650px;
+}
+.storeExperienceNav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: transform .18s ease, background-color .18s ease;
+}
+.storeExperienceNav a[aria-current="page"] { color: #d9ff43; border-color: #777; }
+.storeExperienceNav a:hover,
+.storeExperienceNav a:focus-visible { transform: translateZ(18px); background: #34373d; }
+.storeExperienceNav a:focus-visible { outline: 2px solid #d9ff43; outline-offset: 2px; }
+.storeExperience :is(.campaignMain, .dropImage, .catalogVisual, .detailMain, .lookbookImage, .bagItem > a) {
+  perspective: 850px;
+  box-shadow: var(--store-depth-shadow);
+}
+.storeExperience :is(.campaignMain, .dropImage, .catalogVisual, .detailMain, .lookbookImage, .bagItem > a) > img {
+  transition: rotate .2s ease;
+}
+.storeExperience [data-store-tilt] > img {
+  rotate: 1 0 0 var(--store-tilt-x, 0deg);
+  transform: perspective(850px) rotateY(var(--store-tilt-y, 0deg));
+}
+.storeExperience :is(.bagSummary, .bagContent .emptyBag) {
+  box-shadow: var(--store-depth-shadow);
+  border: 1px solid #aaa59b;
+}
+.storeExperience :is(.buyRow button, .checkoutLink, .bagQuantity button) {
+  box-shadow: 0 3px 0 rgb(0 0 0 / 28%);
+}
+.storeExperience :is(.buyRow button, .checkoutLink, .bagQuantity button):active {
+  box-shadow: none;
+  translate: 0 2px;
+}
+@media (max-width: 420px) {
+  .storeExperienceNav {
+  position: static; gap: 2px; padding-inline: 4px; }
+  .storeExperienceNav a { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storeExperienceNav a,
+  .storeExperience :is(.campaignMain, .dropImage, .catalogVisual, .detailMain, .lookbookImage, .bagItem > a) > img {
+    transition: none;
+  }
+  .storeExperienceNav a:is(:hover, :focus-visible) { transform: none; }
+}

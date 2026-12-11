@@ -36,6 +36,13 @@
       "when": 1790727060754,
       "tag": "0004_lovely_alex_wilder",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1793925124876,
+      "tag": "0005_printify_catalog_drafts",
+      "breakpoints": true
     }
   ]
 }

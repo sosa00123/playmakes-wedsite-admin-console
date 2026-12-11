@@ -96,3 +96,7 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## Private Printify catalog drafts
+
+Milestone-one setup, limits, and validation are documented in [docs/printify-catalog.md](docs/printify-catalog.md). The admin review page does not publish imported products or change checkout.
