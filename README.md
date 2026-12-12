@@ -100,3 +100,7 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 ## Private Printify catalog drafts
 
 Milestone-one setup, limits, and validation are documented in [docs/printify-catalog.md](docs/printify-catalog.md). The admin review page does not publish imported products or change checkout.
+
+## Administrator console
+
+`/admin/members` and `/admin/products` use the private `/admin/login` email-and-password form, not ChatGPT sign-in. Before deployment, configure `ADMIN_EMAILS`, `ADMIN_PASSWORD`, and a long random `ADMIN_SESSION_SECRET` as server-only host secrets. Never commit those values. Administrator sessions use Secure, HTTP-only, SameSite=Strict signed cookies and expire after eight hours.

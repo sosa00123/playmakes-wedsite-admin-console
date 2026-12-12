@@ -1,6 +1,5 @@
 import { env } from "cloudflare:workers";
-import { getChatGPTUser } from "../../../chatgpt-auth";
-import { isAdminEmail } from "../../../admin/admin-auth";
+import { requireAdminRequest } from "../../../admin/admin-auth";
 
 const BROADCASTS_SCHEMA = `CREATE TABLE IF NOT EXISTS newsletter_broadcasts (id TEXT PRIMARY KEY NOT NULL, admin_email TEXT NOT NULL, subject TEXT NOT NULL, message TEXT NOT NULL, recipient_count INTEGER NOT NULL DEFAULT 0, sent_count INTEGER NOT NULL DEFAULT 0, failed_count INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'sending', created_at TEXT NOT NULL, completed_at TEXT, error TEXT)`;
 const UNSUBSCRIBES_SCHEMA = `CREATE TABLE IF NOT EXISTS newsletter_unsubscribes (subscriber_id TEXT PRIMARY KEY NOT NULL, unsubscribed_at TEXT NOT NULL)`;
@@ -20,9 +19,8 @@ function emailHtml(name: string | null, message: string, unsubscribeUrl: string)
 function chunks<T>(items: T[], size: number) { return Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size)); }
 
 export async function POST(request: Request) {
-  const user = await getChatGPTUser();
+  const user = await requireAdminRequest(request);
   if (!user) return Response.json({ error: "Sign in is required." }, { status: 401 });
-  if (!isAdminEmail(user.email)) return Response.json({ error: "Forbidden" }, { status: 403 });
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Invalid request origin." }, { status: 403 });
   try {

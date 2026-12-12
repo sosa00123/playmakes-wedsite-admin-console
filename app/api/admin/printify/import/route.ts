@@ -1,10 +1,8 @@
-import { getChatGPTUser } from '../../../../chatgpt-auth';
-import { isAdminEmail } from '../../../../admin/admin-auth';
+import { requireAdminRequest } from '../../../../admin/admin-auth';
 import { importPage } from '../../../../lib/printify/catalog';
 export async function POST(request: Request) {
-  const user = await getChatGPTUser();
+  const user = await requireAdminRequest(request);
   if (!user) return Response.json({error:'Sign in required.'},{status:401});
-  if (!isAdminEmail(user.email)) return Response.json({error:'Forbidden.'},{status:403});
   if (request.headers.get('origin') !== new URL(request.url).origin) return Response.json({error:'Invalid origin.'},{status:403});
   if (!request.headers.get('content-type')?.startsWith('application/json')) return Response.json({error:'Expected JSON.'},{status:415});
   let page: unknown;

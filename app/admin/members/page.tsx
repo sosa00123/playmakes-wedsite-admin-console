@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { requireAdmin } from "../admin-auth";
-import { chatGPTSignOutPath } from "../../chatgpt-auth";
 import { getDashboard, parseFilters, PAGE_SIZE } from "./data";
 import BroadcastComposer from "./BroadcastComposer";
 import "./admin.css";
@@ -25,7 +24,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
   const data = await getDashboard(filters);
   const pages = Math.max(1, Math.ceil(data.filteredTotal / PAGE_SIZE));
   return <main className="adminShell">
-    <header className="adminHeader"><Link className="adminLogo" href="/">PLAY<span>MAKERS</span></Link><div><span>{admin.email}</span><Link href={chatGPTSignOutPath("/")}>Sign out</Link></div></header>
+    <header className="adminHeader"><Link className="adminLogo" href="/">PLAY<span>MAKERS</span></Link><div><span>{admin.email}</span><form action="/api/admin/logout" method="post"><button type="submit">Sign out</button></form></div></header>
     <section className="adminIntro"><p className="adminKicker">ADMIN / MEMBER OPERATIONS</p><h1>Team<br/><i>roster.</i></h1><p>Private signup records from the Playmakers website.</p></section>
     <section className="summaryGrid" aria-label="Member summary">
       <article><span>Total members</span><strong>{data.summary.total}</strong></article><article><span>New / 7 days</span><strong>{data.summary.last7}</strong></article><article><span>New / 30 days</span><strong>{data.summary.last30}</strong></article><article><span>Most recent</span><strong className="summaryDate">{date(data.summary.latest)}</strong></article>
